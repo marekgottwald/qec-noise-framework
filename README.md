@@ -1,4 +1,4 @@
-# qec-noise-framewok 
+# qec-noise-framework 
 Code, notes and resources for my MSc thesis on Quantum Error Correction.
 
 ## Thesis Document  
