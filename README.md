@@ -1,4 +1,4 @@
-# qec-thesis  
+# qec-noise-framewok 
 Code, notes and resources for my MSc thesis on Quantum Error Correction.
 
 ## Thesis Document  
