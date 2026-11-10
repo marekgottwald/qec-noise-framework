@@ -43,6 +43,9 @@ NOISE_FACTORS=(
 )
 
 # Fixed parameters for this suite: thermal relaxation and latency disabled to isolate gate/readout noise
+# GATE_1Q_FACTOR="0.0"
+# GATE_2Q_FACTOR="0.0"
+# READOUT_FACTOR="0.0"
 THERMAL_FACTOR="0.0"
 FEEDBACK_LATENCY="0.0"
 
@@ -82,13 +85,13 @@ do
             
             # Skip simulation if the final merged result already exists
             if [ -f "$DIRECTORY/${OUTPUT_NAME}.json" ]; then
-                echo "[$CURRENT_EXPERIMENT / $TOTAL_EXPERIMENTS] Skipping completed: ${OUTPUT_NAME}.json"
+                echo "[$CURRENT_EXPERIMENT / $TOTAL_EXPERIMENTS] Skipping (already exists): ${OUTPUT_NAME}.json"
                 CURRENT_EXPERIMENT=$((CURRENT_EXPERIMENT + 1))
                 continue
             fi
 
             echo "=========================================================="
-            echo "Executing experiment $CURRENT_EXPERIMENT / $TOTAL_EXPERIMENTS: $OUTPUT_NAME"
+            echo "[$CURRENT_EXPERIMENT / $TOTAL_EXPERIMENTS] Executing: $OUTPUT_NAME"
             echo "=========================================================="
             
             # Execute the experiment runner script
