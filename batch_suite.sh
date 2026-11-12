@@ -71,9 +71,9 @@ do
     do
         # Dynamic max bond dimension policy:
         MAX_BOND_DIMENSION=""
-        if [[ "$CIRCUIT_NAME" =~ ghz_steane|ghz_shor ]]; then
-            MAX_BOND_DIMENSION="64"
-        fi
+        # if [[ "$CIRCUIT_NAME" =~ ghz_steane|ghz_shor ]]; then
+            # MAX_BOND_DIMENSION="64"
+        # fi
 
         for NOISE_FACTOR in "${NOISE_FACTORS[@]}"
         do
