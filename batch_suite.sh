@@ -4,8 +4,6 @@
 # Primary orchestration script defining the experimental test matrix.
 # Modify the configuration arrays below to execute different evaluation scenarios
 # (e.g., uniform noise scaling, thermal relaxation sweeps, or latency studies).
-# Automatically applies truncated bond dimension (chi=64) to heavily entangled GHZ states (ghz_steane, 
-# ghz_shor) while simulating teleportation and repetition circuits with exact MPS (no truncation).
 
 # Example usage:
 #   ./batch_suite.sh
@@ -15,14 +13,14 @@ trap "echo -e '\nExecution aborted by user.'; exit 1" SIGINT SIGTERM
 
 
 # --- Configuration (User-Defined Experiment Matrix) ---
-# Define target provider environments
+# Target provider environments
 TARGET_PREFIXES=(
     "ibm_boston"
     "ionq_forte_enterprise_1"
     "iqm_emerald"
 )
 
-# Define circuits to simulate
+# Circuits to simulate
 CIRCUIT_NAMES=(
     "teleportation"
     "teleportation_repetition_bit"
@@ -36,20 +34,21 @@ CIRCUIT_NAMES=(
     # "ghz_steane"
 )
 
-# Define identical 1Q, 2Q, and readout error scaling factors (0.0 to 1.0)
+# Scaling factors
 NOISE_FACTORS=(
     "0.0" "0.1" "0.2" "0.3" "0.4" 
     "0.5" "0.6" "0.7" "0.8" "0.9" "1.0"
 )
 
-# Fixed parameters for this suite: thermal relaxation and latency disabled to isolate gate/readout noise
+# Fixed parameters
 # GATE_1Q_FACTOR="0.0"
 # GATE_2Q_FACTOR="0.0"
 # READOUT_FACTOR="0.0"
 THERMAL_FACTOR="0.0"
 FEEDBACK_LATENCY="0.0"
+MAX_BOND_DIMENSION=""
 
-# Optional environment overrides (uncomment as needed)
+# Optional environment overrides
 # export SHOTS_OVERRIDE="2048"     # Override total shots
 # export JOBS_OVERRIDE="8"         # Override CPU worker count (e.g. 8 jobs x 16 threads)
 # export THREADS_OVERRIDE="16"     # Override threads per worker
@@ -69,11 +68,6 @@ do
 
     for CIRCUIT_NAME in "${CIRCUIT_NAMES[@]}"
     do
-        # Dynamic max bond dimension policy:
-        MAX_BOND_DIMENSION=""
-        # if [[ "$CIRCUIT_NAME" =~ ghz_steane|ghz_shor ]]; then
-            # MAX_BOND_DIMENSION="64"
-        # fi
 
         for NOISE_FACTOR in "${NOISE_FACTORS[@]}"
         do
