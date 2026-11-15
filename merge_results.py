@@ -141,7 +141,7 @@ def merge_json_results(target_prefix: str, batch_prefix: str, output_name: str) 
     with open(output_path, 'w') as f:
         json.dump(output_data, f, indent=4)
 
-    print(f"Success! Merged results saved to '{output_path}'.")
+    print(f"Merged results saved to: '{output_path}'")
     print(f"Total shots analyzed: {total_shots}")
     if fidelity is not None:
         print(f"Empirical state fidelity: {fidelity:.4f}")
