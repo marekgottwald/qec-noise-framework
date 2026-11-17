@@ -415,7 +415,7 @@ class NoiseExperiment:
         if self.provider == 'ionq':
             noise_model.add_basis_gates(['unitary'])
 
-        # 1-qubit errors (readout, reset, delay, 1Q gates)
+        # 1-qubit errors (readout, reset, 1Q gates)
         # Optimization: Skip construction entirely if 1Q gate, readout and thermal relaxation error factors are zero
         if gate_1q_factor > 0 or readout_factor > 0 or thermal_factor > 0:
             for virtual_qubit, physical_qubit in layout.items():
