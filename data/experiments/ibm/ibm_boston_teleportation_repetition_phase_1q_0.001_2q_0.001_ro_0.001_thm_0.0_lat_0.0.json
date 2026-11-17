@@ -1,0 +1,54 @@
+{
+    "metadata": {
+        "circuit_name": "teleportation_repetition_phase",
+        "start_time": "2026-11-09T22:15:01+00:00",
+        "end_time": "2026-11-09T22:15:07+00:00",
+        "execution_time": 5.333404819946736,
+        "provider": "ibm",
+        "backend_name": "ibm_boston",
+        "basis_gates": [
+            "cz",
+            "id",
+            "rz",
+            "sx",
+            "x"
+        ],
+        "noise_factors": {
+            "gate_1q": 0.001,
+            "gate_2q": 0.001,
+            "readout": 0.001,
+            "thermal": 0.0
+        },
+        "feedback_latency": 0.0,
+        "hpc_strategy": {
+            "method": "matrix_product_state",
+            "max_bond_dimension": null,
+            "parallel_jobs": 16,
+            "shots_per_job": 313,
+            "total_shots": 5008,
+            "threads_per_job": 8,
+            "total_threads": 128,
+            "base_seed": 42
+        }
+    },
+    "counts": {
+        "0 000 101 00": 331,
+        "0 000 001 00": 325,
+        "0 000 000 00": 323,
+        "0 111 010 00": 323,
+        "0 111 110 00": 322,
+        "0 111 100 00": 318,
+        "0 000 110 00": 317,
+        "0 000 100 00": 313,
+        "0 000 011 00": 312,
+        "0 111 001 00": 312,
+        "0 111 101 00": 312,
+        "0 111 011 00": 309,
+        "0 000 111 00": 301,
+        "0 000 010 00": 298,
+        "0 111 000 00": 297,
+        "0 111 111 00": 294,
+        "1 000 001 00": 1
+    },
+    "fidelity": 0.9998003194888179
+}

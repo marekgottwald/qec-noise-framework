@@ -1,0 +1,51 @@
+{
+    "metadata": {
+        "circuit_name": "teleportation_repetition_bit",
+        "start_time": "2026-11-09T23:19:52+00:00",
+        "end_time": "2026-11-09T23:19:58+00:00",
+        "execution_time": 5.704042347148061,
+        "provider": "iqm",
+        "backend_name": "emerald",
+        "basis_gates": [
+            "id",
+            "r",
+            "cz"
+        ],
+        "noise_factors": {
+            "gate_1q": 0.002,
+            "gate_2q": 0.002,
+            "readout": 0.002,
+            "thermal": 0.0
+        },
+        "feedback_latency": 0.0,
+        "hpc_strategy": {
+            "method": "matrix_product_state",
+            "max_bond_dimension": null,
+            "parallel_jobs": 16,
+            "shots_per_job": 313,
+            "total_shots": 5008,
+            "threads_per_job": 8,
+            "total_threads": 128,
+            "base_seed": 42
+        }
+    },
+    "counts": {
+        "0 000 100 00": 345,
+        "0 000 111 00": 337,
+        "0 111 000 00": 333,
+        "0 000 101 00": 329,
+        "0 111 100 00": 328,
+        "0 000 011 00": 325,
+        "0 111 010 00": 321,
+        "0 111 110 00": 315,
+        "0 000 000 00": 312,
+        "0 111 001 00": 303,
+        "0 000 001 00": 302,
+        "0 000 010 00": 300,
+        "0 000 110 00": 298,
+        "0 111 111 00": 290,
+        "0 111 101 00": 288,
+        "0 111 011 00": 282
+    },
+    "fidelity": 1.0
+}
