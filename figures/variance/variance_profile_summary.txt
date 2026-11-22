@@ -1,0 +1,27 @@
+================================================================================
+STOCHASTIC TRANSPILATION VARIANCE SUMMARY (STEANE [[7, 1, 3]] GHZ)
+================================================================================
+
+Backend: IBM (Boston) — Valid 0-ancilla routings: 571/2000 (28.6%)
+----------------------------------------------------------------------
+  * 1Q Gates     | Median = 1853.0  | IQR = 73.0    | Range = [1684, 2015]
+  * 2Q Gates     | Median = 725.0   | IQR = 30.0    | Range = [659, 794]
+  * Depth        | Median = 806.0   | IQR = 62.0    | Range = [697, 1013]
+  * Error Score  | Median = 0.68827 | IQR = 0.02666 | Range = [0.64385, 0.83854]
+
+Backend: IQM (Emerald) — Valid 0-ancilla routings: 444/2000 (22.2%)
+----------------------------------------------------------------------
+  * 1Q Gates     | Median = 1166.5  | IQR = 46.0    | Range = [1053, 1261]
+  * 2Q Gates     | Median = 465.5   | IQR = 21.0    | Range = [410, 512]
+  * Depth        | Median = 548.0   | IQR = 46.0    | Range = [448, 661]
+  * Error Score  | Median = 0.99997 | IQR = 0.00008 | Range = [0.99776, 1.00000]
+
+Backend: IonQ (Forte Enterprise 1) — Deterministic All-to-All Baseline
+----------------------------------------------------------------------
+  * 1Q Gates     | Value  = 1833
+  * 2Q Gates     | Value  = 140
+  * Depth        | Value  = 406
+  * Error Score  | Value  = 0.61660
+  * Ancillas     | Value  = 0
+
+================================================================================
