@@ -55,7 +55,7 @@ FEEDBACK_LATENCY="0.0"
 MAX_BOND_DIMENSION=""
 
 # Optional environment overrides
-# export SHOTS_OVERRIDE="2048"     # Override total shots
+# export SHOTS_OVERRIDE="5008"     # Override total shots
 # export JOBS_OVERRIDE="8"         # Override CPU worker count (e.g. 8 jobs x 16 threads)
 # export THREADS_OVERRIDE="16"     # Override threads per worker
 

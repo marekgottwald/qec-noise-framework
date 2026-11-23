@@ -39,7 +39,7 @@ rm -f "$DIRECTORY/${BATCH_PREFIX}"*_results.json
 
 
 # --- HPC Configuration Setup (Execution Parameters) ---
-# Optional runtime overrides: BOND_DIM_OVERRIDE=64 SHOTS_OVERRIDE=2048 JOBS_OVERRIDE=8 THREADS_OVERRIDE=16 ./run_experiment.sh ...
+# Optional runtime overrides: BOND_DIM_OVERRIDE=64 SHOTS_OVERRIDE=5008 JOBS_OVERRIDE=8 THREADS_OVERRIDE=16 ./run_experiment.sh ...
 # Default HPC strategy: 16 parallel jobs x 8 threads = 128 cores
 MAX_BOND_DIMENSION=${BOND_DIM_OVERRIDE:-}
 TOTAL_SHOTS=${SHOTS_OVERRIDE:-1024}
