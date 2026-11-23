@@ -18,6 +18,9 @@ TARGET_PREFIXES=(
     "ibm_boston"
     "ionq_forte_enterprise_1"
     "iqm_emerald"
+    # "ibm_boston_primitives"
+    # "ionq_forte_enterprise_1_primitives"
+    # "iqm_emerald_primitives"
 )
 
 # Circuits to simulate
@@ -32,6 +35,9 @@ CIRCUIT_NAMES=(
     # "ghz_repetition_phase"
     # "ghz_shor"
     # "ghz_steane"
+    # "primitive_id"
+    # "primitive_not"
+    # "primitive_cnot"
 )
 
 # Scaling factors
