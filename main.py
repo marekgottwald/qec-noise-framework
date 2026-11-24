@@ -217,20 +217,16 @@ def run_simulation(
     
     if total_shots > 0:
         if 'ghz' in circuit_name_lower:
-            success_shots = sum(count for state, count in counts.items() if state.startswith("000") or state.startswith("111"))
+            success_shots = sum(count for state, count in counts.items() if state.split()[0] in ("000", "111"))
             fidelity = success_shots / total_shots
         elif 'teleportation' in circuit_name_lower:
-            success_shots = sum(count for state, count in counts.items() if state.startswith("0"))
+            success_shots = sum(count for state, count in counts.items() if state.split()[0] == "0")
             fidelity = success_shots / total_shots
         elif 'primitive_id' in circuit_name_lower:
-            success_shots = sum(count for state, count in counts.items() if state == "0")
+            success_shots = sum(count for state, count in counts.items() if state.split()[0] == "0")
             fidelity = success_shots / total_shots
-        elif 'primitive_not' in circuit_name_lower:
-            success_shots = sum(count for state, count in counts.items() if state == "1")
-            fidelity = success_shots / total_shots
-        elif 'primitive_cnot' in circuit_name_lower:
-            # Only the target qubit is measured into the 1-bit classical register (expected state: |1>)
-            success_shots = sum(count for state, count in counts.items() if state == "1")
+        elif 'primitive_not' in circuit_name_lower or 'primitive_cnot' in circuit_name_lower:
+            success_shots = sum(count for state, count in counts.items() if state.split()[0] == "1")
             fidelity = success_shots / total_shots
         else:
             fidelity = None

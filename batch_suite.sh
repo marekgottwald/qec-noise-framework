@@ -25,19 +25,25 @@ TARGET_PREFIXES=(
 
 # Circuits to simulate
 CIRCUIT_NAMES=(
-    "teleportation"
-    "teleportation_repetition_bit"
-    "teleportation_repetition_phase"
-    "teleportation_shor"
-    "teleportation_steane"
-    # "ghz"
-    # "ghz_repetition_bit"
-    # "ghz_repetition_phase"
-    # "ghz_shor"
-    # "ghz_steane"
+    "ghz"
+    "ghz_repetition_bit"
+    "ghz_repetition_phase"
+    "ghz_shor"
+    "ghz_steane"
+    # "teleportation"
+    # "teleportation_repetition_bit"
+    # "teleportation_repetition_phase"
+    # "teleportation_shor"
+    # "teleportation_steane"
     # "primitive_id"
+    # "primitive_id_repetition_bit"
+    # "primitive_id_shor"
     # "primitive_not"
+    # "primitive_not_repetition_bit"
+    # "primitive_not_shor"
     # "primitive_cnot"
+    # "primitive_cnot_repetition_bit"
+    # "primitive_cnot_shor"
 )
 
 # Scaling factors
