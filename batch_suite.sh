@@ -13,6 +13,9 @@ trap "echo -e '\nExecution aborted by user.'; exit 1" SIGINT SIGTERM
 
 
 # --- Configuration (User-Defined Experiment Matrix) ---
+# Active sweep scenario ('1q', '2q', 'ro', 'thm', '1q_2q', '1q_2q_ro')
+SWEEP_PARAM="1q_2q_ro"
+
 # Target provider environments
 TARGET_PREFIXES=(
     "ibm_boston"
@@ -52,10 +55,10 @@ NOISE_FACTORS=(
     "0.5" "0.6" "0.7" "0.8" "0.9" "1.0"
 )
 
-# Fixed parameters
-# GATE_1Q_FACTOR="0.0"
-# GATE_2Q_FACTOR="0.0"
-# READOUT_FACTOR="0.0"
+# Fixed baseline parameters (used when not overridden by SWEEP_PARAM)
+GATE_1Q_FACTOR="0.0"
+GATE_2Q_FACTOR="0.0"
+READOUT_FACTOR="0.0"
 THERMAL_FACTOR="0.0"
 FEEDBACK_LATENCY="0.0"
 MAX_BOND_DIMENSION=""
@@ -83,11 +86,45 @@ do
 
         for NOISE_FACTOR in "${NOISE_FACTORS[@]}"
         do
+            # Resolve active noise factors for the selected sweep scenario
+            CURRENT_1Q_FACTOR="$GATE_1Q_FACTOR"
+            CURRENT_2Q_FACTOR="$GATE_2Q_FACTOR"
+            CURRENT_READOUT_FACTOR="$READOUT_FACTOR"
+            CURRENT_THERMAL_FACTOR="$THERMAL_FACTOR"
+
+            case "$SWEEP_PARAM" in
+                "1q")
+                    CURRENT_1Q_FACTOR="$NOISE_FACTOR"
+                    ;;
+                "2q")
+                    CURRENT_2Q_FACTOR="$NOISE_FACTOR"
+                    ;;
+                "ro")
+                    CURRENT_READOUT_FACTOR="$NOISE_FACTOR"
+                    ;;
+                "thm")
+                    CURRENT_THERMAL_FACTOR="$NOISE_FACTOR"
+                    ;;
+                "1q_2q")
+                    CURRENT_1Q_FACTOR="$NOISE_FACTOR"
+                    CURRENT_2Q_FACTOR="$NOISE_FACTOR"
+                    ;;
+                "1q_2q_ro")
+                    CURRENT_1Q_FACTOR="$NOISE_FACTOR"
+                    CURRENT_2Q_FACTOR="$NOISE_FACTOR"
+                    CURRENT_READOUT_FACTOR="$NOISE_FACTOR"
+                    ;;
+                *)
+                    echo "Error: Unsupported SWEEP_PARAM '$SWEEP_PARAM'." >&2
+                    exit 1
+                    ;;
+            esac
+
             # Construct a descriptive output filename base
             # Example: ibm_boston_teleportation_steane_1q_0.5_2q_0.5_ro_0.5_thm_0.0_lat_0.0
             OUTPUT_NAME="${TARGET_PREFIX}_${CIRCUIT_NAME}"
-            OUTPUT_NAME+="_1q_${NOISE_FACTOR}_2q_${NOISE_FACTOR}_ro_${NOISE_FACTOR}"
-            OUTPUT_NAME+="_thm_${THERMAL_FACTOR}_lat_${FEEDBACK_LATENCY}"
+            OUTPUT_NAME+="_1q_${CURRENT_1Q_FACTOR}_2q_${CURRENT_2Q_FACTOR}_ro_${CURRENT_READOUT_FACTOR}"
+            OUTPUT_NAME+="_thm_${CURRENT_THERMAL_FACTOR}_lat_${FEEDBACK_LATENCY}"
             
             # Skip simulation if the final merged result already exists
             if [ -f "$DIRECTORY/${OUTPUT_NAME}.json" ]; then
@@ -114,10 +151,10 @@ do
                 "$TARGET_PREFIX" \
                 "$CIRCUIT_NAME" \
                 "$OUTPUT_NAME" \
-                "$NOISE_FACTOR" \
-                "$NOISE_FACTOR" \
-                "$NOISE_FACTOR" \
-                "$THERMAL_FACTOR" \
+                "$CURRENT_1Q_FACTOR" \
+                "$CURRENT_2Q_FACTOR" \
+                "$CURRENT_READOUT_FACTOR" \
+                "$CURRENT_THERMAL_FACTOR" \
                 "$FEEDBACK_LATENCY"
                 
             CURRENT_EXPERIMENT=$((CURRENT_EXPERIMENT + 1))
