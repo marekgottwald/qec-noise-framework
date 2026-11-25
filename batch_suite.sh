@@ -121,7 +121,7 @@ do
             esac
 
             # Construct a descriptive output filename base
-            # Example: ibm_boston_teleportation_steane_1q_0.5_2q_0.5_ro_0.5_thm_0.0_lat_0.0
+            # Example: ibm_boston_ghz_steane_1q_0.5_2q_0.5_ro_0.5_thm_0.0_lat_0.0
             OUTPUT_NAME="${TARGET_PREFIX}_${CIRCUIT_NAME}"
             OUTPUT_NAME+="_1q_${CURRENT_1Q_FACTOR}_2q_${CURRENT_2Q_FACTOR}_ro_${CURRENT_READOUT_FACTOR}"
             OUTPUT_NAME+="_thm_${CURRENT_THERMAL_FACTOR}_lat_${FEEDBACK_LATENCY}"
