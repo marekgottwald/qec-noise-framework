@@ -141,7 +141,7 @@ def _add_phase_flip_syndrome_measurement(
     Returns:
         None: The function modifies the given QuantumCircuit in place.
     """
-    # Transform ancilla qubits to Z-basis, apply standard bit-flip check, transform back
+    # Transform ancilla qubits to X-basis (Hadamard basis), apply parity check, transform back
     circuit.h(ancilla_pair)
     
     # Notice the control and target are swapped compared to bit-flip
