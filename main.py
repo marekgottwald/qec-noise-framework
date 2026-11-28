@@ -48,6 +48,71 @@ from src import circuit_processing as cp
 from src.noise_modeling import NoiseExperiment
 
 
+# --- Fidelity Evaluation ---
+def compute_fidelities(counts: dict[str, int], circuit_name: str) -> tuple[float | None, float | None]:
+    """
+    Calculates strict state fidelity and classical majority-vote logical fidelity
+    from raw Qiskit measurement counts (little-endian readout_logical order).
+
+    Args:
+        counts (dict[str, int]): Aggregated measurement counts dictionary.
+        circuit_name (str): Name of the evaluated benchmark circuit.
+
+    Returns:
+        tuple[float | None, float | None]: (fidelity, fidelity_majority), where
+            fidelity_majority is None for unprotected 1-qubit baseline primitives.
+    """
+    total_shots = sum(counts.values())
+    if total_shots == 0:
+        return None, None
+
+    name = circuit_name.lower()
+
+    if 'ghz' in name:
+        success_shots = sum(c for s, c in counts.items() if s.split()[0] in ('000', '111'))
+        return success_shots / total_shots, None
+
+    if 'teleportation' in name:
+        success_shots = sum(c for s, c in counts.items() if s.split()[0] == '0')
+        return success_shots / total_shots, None
+
+    if 'primitive_id' in name:
+        if 'repetition_bit' in name:
+            strict_shots = sum(c for s, c in counts.items() if s.split()[0] == '000')
+            majority_shots = sum(c for s, c in counts.items() if s.split()[0].count('0') >= 2)
+            return strict_shots / total_shots, majority_shots / total_shots
+        if 'shor' in name:
+            strict_shots = sum(c for s, c in counts.items() if s.split()[0] == '000000000')
+            # Outer phase-code representatives are readout[0], readout[3], readout[6] -> indices [-1], [-4], [-7]
+            majority_shots = sum(
+                c for s, c in counts.items()
+                if [s.split()[0][-1], s.split()[0][-4], s.split()[0][-7]].count('0') >= 2
+            )
+            return strict_shots / total_shots, majority_shots / total_shots
+        # Unprotected baseline primitive_id (1-bit readout)
+        strict_shots = sum(c for s, c in counts.items() if s.split()[0] == '0')
+        return strict_shots / total_shots, None
+
+    if 'primitive_not' in name or 'primitive_cnot' in name:
+        if 'repetition_bit' in name:
+            strict_shots = sum(c for s, c in counts.items() if s.split()[0] == '111')
+            majority_shots = sum(c for s, c in counts.items() if s.split()[0].count('1') >= 2)
+            return strict_shots / total_shots, majority_shots / total_shots
+        if 'shor' in name:
+            # Qiskit little-endian: readout[0]=1, readout[3]=1, readout[6]=1 -> '001001001'
+            strict_shots = sum(c for s, c in counts.items() if s.split()[0] == '001001001')
+            majority_shots = sum(
+                c for s, c in counts.items()
+                if [s.split()[0][-1], s.split()[0][-4], s.split()[0][-7]].count('1') >= 2
+            )
+            return strict_shots / total_shots, majority_shots / total_shots
+        # Unprotected baseline primitive_not / primitive_cnot (1-bit readout)
+        strict_shots = sum(c for s, c in counts.items() if s.split()[0] == '1')
+        return strict_shots / total_shots, None
+
+    return None, None
+
+
 # --- Starting Simulation ---
 def run_simulation(
     # Identity
@@ -70,8 +135,8 @@ def run_simulation(
     """
     Initializes and executes a noise simulation for a specific hardware target.
 
-    This function loads the transpiled circuit and calibration data, applies 
-    feedback latency and scheduling, constructs a scalable noise model, and 
+    This function loads the transpiled circuit and calibration data, applies
+    feedback latency and scheduling, constructs a scalable noise model, and
     runs the simulation via Qiskit Aer MPS.
 
     Args:
@@ -88,7 +153,7 @@ def run_simulation(
         shots (int): Number of measurement shots to simulate. Defaults to 1024.
         threads (int): Number of OpenMP CPU threads for parallel execution. Defaults to 32.
         seed (int): Random seed for Haar state parameter generation. Defaults to 42.
-        name (str, optional): Custom name for the experiment instance. 
+        name (str, optional): Custom name for the experiment instance.
                               If None, it is derived automatically. Defaults to None.
 
     Returns:
@@ -104,8 +169,8 @@ def run_simulation(
 
     # Initialize the experiment scenario
     experiment = NoiseExperiment.from_files(
-        json_path=json_path, 
-        qpy_path=qpy_path, 
+        json_path=json_path,
+        qpy_path=qpy_path,
         circuit_name=circuit_name,
         feedback_latency=feedback_latency,
         name=name
@@ -121,34 +186,34 @@ def run_simulation(
     # Setup execution strategy (parameter binding and unitarization)
     if circuit.parameters:
         thetas, phis = cp.generate_haar_angles(n=shots, seed=seed)
-        
+
         # We must bind parameters before unitarization so Numpy gets real floats
         experiment_circuits = []
         for i in range(shots):
             bound_circuit = circuit.assign_parameters({'theta': thetas[i], 'phi': phis[i], 'lam': 0.0})
             experiment_circuits.append(bound_circuit)
-            
+
         if experiment.provider == 'ionq':
             # Unitarize every bound circuit in the list
             experiment_circuits = [cp.unitarize(c) for c in experiment_circuits]
-            
+
         # When evaluating multiple parameter sets, each circuit is evaluated exactly once
-        experiment_shots = 1 
+        experiment_shots = 1
         is_parameterized = True
 
         # Parallelize across different circuits, not shots
         max_parallel_experiments = 0
         max_parallel_shots = 1
-        
+
     else:
         if experiment.provider == 'ionq':
             experiment_circuits = cp.unitarize(circuit)
         else:
             experiment_circuits = circuit
-            
+
         experiment_shots = shots
         is_parameterized = False
-                
+
         # Parallelize across shots for the single circuit
         max_parallel_experiments = 1
         max_parallel_shots = 0
@@ -161,12 +226,12 @@ def run_simulation(
         if isinstance(experiment_circuits, list):
             experiment_circuits = [relaxation_pass(c) for c in experiment_circuits]
         else:
-            experiment_circuits = relaxation_pass(experiment_circuits) 
-        
+            experiment_circuits = relaxation_pass(experiment_circuits)
+
     # Construct the scalable noise model
-    noise_model = experiment.build_noise_model( 
-        gate_1q_factor=gate_1q_factor, 
-        gate_2q_factor=gate_2q_factor, 
+    noise_model = experiment.build_noise_model(
+        gate_1q_factor=gate_1q_factor,
+        gate_2q_factor=gate_2q_factor,
         readout_factor=readout_factor,
         thermal_factor=thermal_factor
     )
@@ -190,7 +255,7 @@ def run_simulation(
 
     job = simulator.run(experiment_circuits, shots=experiment_shots)
     result = job.result()
-    
+
     execution_time = time.perf_counter() - perf_start  # Stop clock immediately after retrieval
 
     # Aggregate counts
@@ -209,27 +274,8 @@ def run_simulation(
     # Sort counts by frequency descending, then by bitstring ascending
     sorted_counts = dict(sorted(counts.items(), key=lambda item: (-item[1], item[0])))
 
-    # Calculate state fidelity (empirical success rate / target state overlap)
-    # Defined as: F = success_shots / total_shots
-    fidelity = None
-    total_shots = sum(counts.values())
-    circuit_name_lower = circuit_name.lower()
-    
-    if total_shots > 0:
-        if 'ghz' in circuit_name_lower:
-            success_shots = sum(count for state, count in counts.items() if state.split()[0] in ("000", "111"))
-            fidelity = success_shots / total_shots
-        elif 'teleportation' in circuit_name_lower:
-            success_shots = sum(count for state, count in counts.items() if state.split()[0] == "0")
-            fidelity = success_shots / total_shots
-        elif 'primitive_id' in circuit_name_lower:
-            success_shots = sum(count for state, count in counts.items() if state.split()[0] == "0")
-            fidelity = success_shots / total_shots
-        elif 'primitive_not' in circuit_name_lower or 'primitive_cnot' in circuit_name_lower:
-            success_shots = sum(count for state, count in counts.items() if state.split()[0] == "1")
-            fidelity = success_shots / total_shots
-        else:
-            fidelity = None
+    # Calculate strict state fidelity and majority-vote logical fidelity
+    fidelity, fidelity_majority = compute_fidelities(counts, circuit_name)
 
     # Save the results and metadata
     directory = os.path.join('data', 'experiments', provider_folder)
@@ -266,7 +312,8 @@ def run_simulation(
         },
         # Results
         'counts': sorted_counts,
-        'fidelity': fidelity
+        'fidelity': fidelity,
+        'fidelity_majority': fidelity_majority
     }
 
     with open(filepath, 'w') as f:
@@ -276,11 +323,11 @@ def run_simulation(
 # --- Command-Line Interface ---
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description="Run noisy quantum circuit simulations with QEC protocols via Qiskit Aer MPS.")
-    
+
     # Identity (mandatory)
     parser.add_argument('--target-prefix', type=str, required=True, help="Root name of data files (e.g., ibm_boston)")
     parser.add_argument('--circuit-name', type=str, required=True, help="Circuit name (e.g., ghz_steane)")
-    
+
     # Noise parameters
     parser.add_argument('--gate-1q-factor', type=float, default=1.0, help="1Q gate error scaling (default: 1.0)")
     parser.add_argument('--gate-2q-factor', type=float, default=1.0, help="2Q gate error scaling (default: 1.0)")
@@ -293,7 +340,7 @@ if __name__ == '__main__':
     parser.add_argument('--shots', type=int, default=1024, help="Number of measurement shots to simulate (default: 1024)")
     parser.add_argument('--threads', type=int, default=32, help="Number of OpenMP CPU threads for parallel execution (default: 32)")
     parser.add_argument('--seed', type=int, default=42, help="Random seed for Haar state generation (default: 42)")
-    
+
     # Custom experiment name
     parser.add_argument('--name', type=str, default=None, help="Custom experiment name (also used as filename)")
 

@@ -18,6 +18,8 @@ import json
 import os
 from collections import Counter
 
+from main import compute_fidelities
+
 
 # --- Results Aggregation ---
 def merge_json_results(target_prefix: str, batch_prefix: str, output_name: str) -> None:
@@ -118,31 +120,14 @@ def merge_json_results(target_prefix: str, batch_prefix: str, output_name: str) 
     # Sort aggregated counts: descending frequency, ascending bitstring
     sorted_counts = dict(sorted(total_counts.items(), key=lambda item: (-item[1], item[0])))
 
-    # Compute empirical state fidelity (success rate)
-    fidelity = None
-    circuit_name_lower = base_metadata['circuit_name'].lower()
-
-    if total_shots > 0:
-        if 'ghz' in circuit_name_lower:
-            success_shots = sum(count for state, count in total_counts.items() if state.split()[0] in ('000', '111'))
-            fidelity = success_shots / total_shots
-        elif 'teleportation' in circuit_name_lower:
-            success_shots = sum(count for state, count in total_counts.items() if state.split()[0] == '0')
-            fidelity = success_shots / total_shots
-        elif 'primitive_id' in circuit_name_lower:
-            success_shots = sum(count for state, count in total_counts.items() if state.split()[0] == '0')
-            fidelity = success_shots / total_shots
-        elif 'primitive_not' in circuit_name_lower or 'primitive_cnot' in circuit_name_lower:
-            # Only the target qubit is measured into the 1-bit classical register (expected state: |1>)
-            success_shots = sum(count for state, count in total_counts.items() if state.split()[0] == '1')
-            fidelity = success_shots / total_shots
-        else:
-            fidelity = None
+    # Compute strict code-word fidelity and majority-vote logical fidelity
+    fidelity, fidelity_majority = compute_fidelities(total_counts, base_metadata['circuit_name'])
 
     output_data = {
         'metadata': base_metadata,
         'counts': sorted_counts,
-        'fidelity': fidelity
+        'fidelity': fidelity,
+        'fidelity_majority': fidelity_majority
     }
 
     # Write unified JSON dataset
@@ -153,7 +138,9 @@ def merge_json_results(target_prefix: str, batch_prefix: str, output_name: str) 
     print(f"Merged results saved to: '{output_path}'")
     print(f"Total shots analyzed: {total_shots}")
     if fidelity is not None:
-        print(f"Empirical state fidelity: {fidelity:.4f}")
+        print(f"Strict state fidelity: {fidelity:.4f}")
+    if fidelity_majority is not None:
+        print(f"Majority-vote logical fidelity: {fidelity_majority:.4f}")
 
 
 # --- Command-Line Interface ---
