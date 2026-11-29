@@ -13,7 +13,7 @@ trap "echo -e '\nExecution aborted by user.'; exit 1" SIGINT SIGTERM
 
 
 # --- Configuration (User-Defined Experiment Matrix) ---
-# Active sweep scenario ('1q', '2q', 'ro', 'thm', '1q_2q', '1q_2q_ro')
+# Active sweep scenario ('1q', '2q', 'ro', 'thm', '1q_2q', '1q_2q_ro', '1q_2q_ro_thm')
 SWEEP_PARAM="1q_2q_ro"
 
 # Target provider environments
@@ -113,6 +113,12 @@ do
                     CURRENT_1Q_FACTOR="$NOISE_FACTOR"
                     CURRENT_2Q_FACTOR="$NOISE_FACTOR"
                     CURRENT_READOUT_FACTOR="$NOISE_FACTOR"
+                    ;;
+                "1q_2q_ro_thm")
+                    CURRENT_1Q_FACTOR="$NOISE_FACTOR"
+                    CURRENT_2Q_FACTOR="$NOISE_FACTOR"
+                    CURRENT_READOUT_FACTOR="$NOISE_FACTOR"
+                    CURRENT_THERMAL_FACTOR="$NOISE_FACTOR"
                     ;;
                 *)
                     echo "Error: Unsupported SWEEP_PARAM '$SWEEP_PARAM'." >&2
