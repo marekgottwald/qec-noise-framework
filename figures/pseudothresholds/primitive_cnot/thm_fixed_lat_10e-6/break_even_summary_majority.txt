@@ -1,0 +1,24 @@
+=================================================================================================================
+PSEUDO-THRESHOLD / BREAK-EVEN SUMMARY (PRIMITIVE_CNOT, THM_FIXED_LAT_10E-6, MAJORITY)
+=================================================================================================================
+
+Backend: IBM (Boston)
+----------------------------------
+  --> No protocol exceeded baseline (all QEC codes strictly below baseline).
+
+Backend: IQM (Emerald)
+----------------------------------
+  --> No protocol exceeded baseline (all QEC codes strictly below baseline).
+
+Backend: IonQ (Forte Enterprise 1)
+----------------------------------
+  * Bit-Flip Repetition: Inconclusive fluctuation at 4 point(s) (within finite-sampling error, diff <= 2-sigma):
+      lambda = 0.4     | F_logical = 1.00000 ~ F_baseline = 0.99980 (diff = +0.00020 <= 2*sigma = 0.00040)
+      lambda = 0.6     | F_logical = 1.00000 ~ F_baseline = 0.99980 (diff = +0.00020 <= 2*sigma = 0.00040)
+      lambda = 0.9     | F_logical = 1.00000 ~ F_baseline = 0.99920 (diff = +0.00080 <= 2*sigma = 0.00080)
+      lambda = 1.0     | F_logical = 0.99980 ~ F_baseline = 0.99900 (diff = +0.00080 <= 2*sigma = 0.00098)
+  --> No statistically significant QEC advantage detected (all deviations <= 2-sigma).
+
+=================================================================================================================
+Conclusion: No QEC advantage detected across any architecture in this sweep.
+=================================================================================================================

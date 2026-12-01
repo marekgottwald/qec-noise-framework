@@ -1,0 +1,37 @@
+==================================================================================================================
+CNOT ABLATION & ERROR CORRELATION SUMMARY (1Q_2Q, MAJORITY, LAMBDA=1.0)
+==================================================================================================================
+
+Backend: IBM (Boston)
+----------------------------------
+  Fidelity at lambda = 1.0:
+    * Unprotected Baseline       | F = 0.99980 +/- 0.00020
+    * 3x Uncorrected Redundancy  | F = 1.00000 +/- 0.00000
+    * Bit-Flip Repetition        | F = 0.99880 +/- 0.00049
+  Error-Weight Distribution at lambda = 1.0 (w=0: exact, w=1: correctable, w>=2: uncorrectable):
+    * 3x Uncorrected Redundancy  | w=0: 0.99121 | w=1: 0.00879 | w=2: 0.00000 | w=3: 0.00000 (w>=2 total: 0.00000)
+    * Bit-Flip Repetition        | w=0: 0.99740 | w=1: 0.00140 | w=2: 0.00040 | w=3: 0.00080 (w>=2 total: 0.00120)
+
+Backend: IQM (Emerald)
+----------------------------------
+  Fidelity at lambda = 1.0:
+    * Unprotected Baseline       | F = 0.99621 +/- 0.00087
+    * 3x Uncorrected Redundancy  | F = 0.99980 +/- 0.00020
+    * Bit-Flip Repetition        | F = 0.99241 +/- 0.00123
+  Error-Weight Distribution at lambda = 1.0 (w=0: exact, w=1: correctable, w>=2: uncorrectable):
+    * 3x Uncorrected Redundancy  | w=0: 0.99101 | w=1: 0.00879 | w=2: 0.00020 | w=3: 0.00000 (w>=2 total: 0.00020)
+    * Bit-Flip Repetition        | w=0: 0.96745 | w=1: 0.02496 | w=2: 0.00419 | w=3: 0.00339 (w>=2 total: 0.00759)
+
+Backend: IonQ (Forte Enterprise 1)
+----------------------------------
+  Fidelity at lambda = 1.0:
+    * Unprotected Baseline       | F = 0.99760 +/- 0.00069
+    * 3x Uncorrected Redundancy  | F = 1.00000 +/- 0.00000
+    * Bit-Flip Repetition        | F = 0.99541 +/- 0.00096
+  Error-Weight Distribution at lambda = 1.0 (w=0: exact, w=1: correctable, w>=2: uncorrectable):
+    * 3x Uncorrected Redundancy  | w=0: 0.99081 | w=1: 0.00919 | w=2: 0.00000 | w=3: 0.00000 (w>=2 total: 0.00000)
+    * Bit-Flip Repetition        | w=0: 0.98842 | w=1: 0.00699 | w=2: 0.00220 | w=3: 0.00240 (w>=2 total: 0.00459)
+
+==================================================================================================================
+Conclusion: Bit-Flip Repetition never statistically outperformed 3x Uncorrected Redundancy in this sweep.
+==================================================================================================================

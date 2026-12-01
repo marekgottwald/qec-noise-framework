@@ -1,0 +1,30 @@
+=================================================================================================================
+PSEUDO-THRESHOLD / BREAK-EVEN SUMMARY (PRIMITIVE_CNOT, RO_FIXED_1Q_2Q_1.0, MAJORITY)
+=================================================================================================================
+
+Backend: IBM (Boston)
+----------------------------------
+  * Bit-Flip Repetition: BREAK-EVEN ACHIEVED at 4 point(s) (gain > 2-sigma):
+      lambda = 0.5     | F_logical = 0.99920 > F_baseline = 0.99760 (diff = +0.00160 > 2*sigma = 0.00160)
+      lambda = 0.7     | F_logical = 0.99960 > F_baseline = 0.99621 (diff = +0.00339 > 2*sigma = 0.00183)
+      lambda = 0.9     | F_logical = 0.99920 > F_baseline = 0.99381 (diff = +0.00539 > 2*sigma = 0.00236)
+      lambda = 1.0     | F_logical = 0.99920 > F_baseline = 0.99241 (diff = +0.00679 > 2*sigma = 0.00258)
+
+Backend: IQM (Emerald)
+----------------------------------
+  * Bit-Flip Repetition: BREAK-EVEN ACHIEVED at 6 point(s) (gain > 2-sigma):
+      lambda = 0.2     | F_logical = 0.99261 > F_baseline = 0.98862 (diff = +0.00399 > 2*sigma = 0.00385)
+      lambda = 0.5     | F_logical = 0.99241 > F_baseline = 0.98842 (diff = +0.00399 > 2*sigma = 0.00389)
+      lambda = 0.7     | F_logical = 0.99281 > F_baseline = 0.98562 (diff = +0.00719 > 2*sigma = 0.00413)
+      lambda = 0.8     | F_logical = 0.99241 > F_baseline = 0.98243 (diff = +0.00998 > 2*sigma = 0.00445)
+      lambda = 0.9     | F_logical = 0.99301 > F_baseline = 0.98083 (diff = +0.01218 > 2*sigma = 0.00453)
+      lambda = 1.0     | F_logical = 0.99141 > F_baseline = 0.98063 (diff = +0.01078 > 2*sigma = 0.00469)
+
+Backend: IonQ (Forte Enterprise 1)
+----------------------------------
+  * Bit-Flip Repetition: BREAK-EVEN ACHIEVED at 1 point(s) (gain > 2-sigma):
+      lambda = 1.0     | F_logical = 0.99421 > F_baseline = 0.98902 (diff = +0.00519 > 2*sigma = 0.00364)
+
+=================================================================================================================
+Conclusion: Logical advantage / pseudo-threshold identified at listed points.
+=================================================================================================================

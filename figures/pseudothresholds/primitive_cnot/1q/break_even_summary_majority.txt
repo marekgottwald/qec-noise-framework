@@ -1,0 +1,29 @@
+=================================================================================================================
+PSEUDO-THRESHOLD / BREAK-EVEN SUMMARY (PRIMITIVE_CNOT, 1Q, MAJORITY)
+=================================================================================================================
+
+Backend: IBM (Boston)
+----------------------------------
+  * Bit-Flip Repetition: Inconclusive fluctuation at 6 point(s) (within finite-sampling error, diff <= 2-sigma):
+      lambda = 0.4     | F_logical = 1.00000 ~ F_baseline = 0.99980 (diff = +0.00020 <= 2*sigma = 0.00040)
+      lambda = 0.5     | F_logical = 1.00000 ~ F_baseline = 0.99980 (diff = +0.00020 <= 2*sigma = 0.00040)
+      lambda = 0.6     | F_logical = 1.00000 ~ F_baseline = 0.99980 (diff = +0.00020 <= 2*sigma = 0.00040)
+      lambda = 0.7     | F_logical = 1.00000 ~ F_baseline = 0.99960 (diff = +0.00040 <= 2*sigma = 0.00056)
+      lambda = 0.8     | F_logical = 1.00000 ~ F_baseline = 0.99980 (diff = +0.00020 <= 2*sigma = 0.00040)
+      lambda = 1.0     | F_logical = 1.00000 ~ F_baseline = 0.99960 (diff = +0.00040 <= 2*sigma = 0.00056)
+  --> No statistically significant QEC advantage detected (all deviations <= 2-sigma).
+
+Backend: IQM (Emerald)
+----------------------------------
+  * Bit-Flip Repetition: BREAK-EVEN ACHIEVED at 1 point(s) (gain > 2-sigma):
+      lambda = 1.0     | F_logical = 1.00000 > F_baseline = 0.99900 (diff = +0.00100 > 2*sigma = 0.00089)
+
+Backend: IonQ (Forte Enterprise 1)
+----------------------------------
+  * Bit-Flip Repetition: BREAK-EVEN ACHIEVED at 2 point(s) (gain > 2-sigma):
+      lambda = 0.5     | F_logical = 1.00000 > F_baseline = 0.99900 (diff = +0.00100 > 2*sigma = 0.00089)
+      lambda = 0.7     | F_logical = 1.00000 > F_baseline = 0.99900 (diff = +0.00100 > 2*sigma = 0.00089)
+
+=================================================================================================================
+Conclusion: Logical advantage / pseudo-threshold identified at listed points.
+=================================================================================================================
