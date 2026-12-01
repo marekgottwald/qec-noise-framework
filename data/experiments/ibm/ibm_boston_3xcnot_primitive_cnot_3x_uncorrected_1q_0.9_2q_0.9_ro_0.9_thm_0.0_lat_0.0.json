@@ -1,0 +1,44 @@
+{
+    "metadata": {
+        "circuit_name": "primitive_cnot_3x_uncorrected",
+        "start_time": "2026-12-01T00:51:51+00:00",
+        "end_time": "2026-12-01T00:51:52+00:00",
+        "execution_time": 0.06025434425100684,
+        "provider": "ibm",
+        "backend_name": "ibm_boston",
+        "basis_gates": [
+            "cz",
+            "id",
+            "rz",
+            "sx",
+            "x"
+        ],
+        "noise_factors": {
+            "gate_1q": 0.9,
+            "gate_2q": 0.9,
+            "readout": 0.9,
+            "thermal": 0.0
+        },
+        "feedback_latency": 0.0,
+        "hpc_strategy": {
+            "method": "matrix_product_state",
+            "max_bond_dimension": null,
+            "parallel_jobs": 16,
+            "shots_per_job": 313,
+            "total_shots": 5008,
+            "threads_per_job": 8,
+            "total_threads": 128,
+            "base_seed": null
+        }
+    },
+    "counts": {
+        "111": 4771,
+        "110": 195,
+        "011": 20,
+        "101": 20,
+        "010": 1,
+        "100": 1
+    },
+    "fidelity": 0.9526757188498403,
+    "fidelity_majority": 0.9996006389776357
+}

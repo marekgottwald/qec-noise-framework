@@ -1,0 +1,61 @@
+{
+    "metadata": {
+        "circuit_name": "primitive_cnot_repetition_bit",
+        "start_time": "2026-11-28T23:54:45+00:00",
+        "end_time": "2026-11-28T23:54:46+00:00",
+        "execution_time": 0.1246039760299027,
+        "provider": "ionq",
+        "backend_name": "qpu.forte-enterprise-1",
+        "basis_gates": [
+            "gpi",
+            "gpi2",
+            "zz"
+        ],
+        "noise_factors": {
+            "gate_1q": 0.9,
+            "gate_2q": 0.9,
+            "readout": 0.9,
+            "thermal": 0.0
+        },
+        "feedback_latency": 0.0,
+        "hpc_strategy": {
+            "method": "matrix_product_state",
+            "max_bond_dimension": null,
+            "parallel_jobs": 16,
+            "shots_per_job": 313,
+            "total_shots": 5008,
+            "threads_per_job": 8,
+            "total_threads": 128,
+            "base_seed": null
+        }
+    },
+    "counts": {
+        "111 00 00": 4649,
+        "111 01 01": 43,
+        "111 10 10": 37,
+        "011 10 00": 36,
+        "110 01 00": 34,
+        "111 10 00": 32,
+        "101 00 00": 30,
+        "011 00 00": 26,
+        "110 00 00": 25,
+        "111 01 00": 24,
+        "000 01 10": 17,
+        "111 11 00": 16,
+        "001 10 00": 11,
+        "111 00 01": 8,
+        "111 00 11": 6,
+        "111 00 10": 4,
+        "110 01 01": 2,
+        "000 10 00": 1,
+        "000 10 01": 1,
+        "000 11 10": 1,
+        "010 00 00": 1,
+        "010 01 10": 1,
+        "011 10 10": 1,
+        "100 00 00": 1,
+        "111 11 11": 1
+    },
+    "fidelity": 0.9624600638977636,
+    "fidelity_majority": 0.9932108626198083
+}

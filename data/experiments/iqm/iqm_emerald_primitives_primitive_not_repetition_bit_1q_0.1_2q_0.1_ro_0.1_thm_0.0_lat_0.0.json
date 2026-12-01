@@ -1,0 +1,44 @@
+{
+    "metadata": {
+        "circuit_name": "primitive_not_repetition_bit",
+        "start_time": "2026-11-28T23:58:58+00:00",
+        "end_time": "2026-11-28T23:58:58+00:00",
+        "execution_time": 0.028662919998168945,
+        "provider": "iqm",
+        "backend_name": "emerald",
+        "basis_gates": [
+            "id",
+            "r",
+            "cz"
+        ],
+        "noise_factors": {
+            "gate_1q": 0.1,
+            "gate_2q": 0.1,
+            "readout": 0.1,
+            "thermal": 0.0
+        },
+        "feedback_latency": 0.0,
+        "hpc_strategy": {
+            "method": "matrix_product_state",
+            "max_bond_dimension": null,
+            "parallel_jobs": 16,
+            "shots_per_job": 313,
+            "total_shots": 5008,
+            "threads_per_job": 8,
+            "total_threads": 128,
+            "base_seed": null
+        }
+    },
+    "counts": {
+        "111 00": 4981,
+        "101 00": 7,
+        "110 01": 6,
+        "011 10": 5,
+        "011 00": 4,
+        "110 00": 2,
+        "111 11": 2,
+        "111 01": 1
+    },
+    "fidelity": 0.9952076677316294,
+    "fidelity_majority": 1.0
+}

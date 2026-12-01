@@ -1,0 +1,48 @@
+{
+    "metadata": {
+        "circuit_name": "primitive_not_repetition_bit",
+        "start_time": "2026-11-29T20:05:42+00:00",
+        "end_time": "2026-11-29T20:05:43+00:00",
+        "execution_time": 0.03093348629772663,
+        "provider": "ibm",
+        "backend_name": "ibm_boston",
+        "basis_gates": [
+            "cz",
+            "id",
+            "rz",
+            "sx",
+            "x"
+        ],
+        "noise_factors": {
+            "gate_1q": 1.0,
+            "gate_2q": 0.1,
+            "readout": 1.0,
+            "thermal": 0.0
+        },
+        "feedback_latency": 0.0,
+        "hpc_strategy": {
+            "method": "matrix_product_state",
+            "max_bond_dimension": null,
+            "parallel_jobs": 16,
+            "shots_per_job": 313,
+            "total_shots": 5008,
+            "threads_per_job": 8,
+            "total_threads": 128,
+            "base_seed": null
+        }
+    },
+    "counts": {
+        "111 00": 4881,
+        "101 00": 46,
+        "110 00": 37,
+        "011 00": 17,
+        "011 10": 14,
+        "110 01": 9,
+        "001 10": 1,
+        "100 00": 1,
+        "111 01": 1,
+        "111 10": 1
+    },
+    "fidelity": 0.9750399361022364,
+    "fidelity_majority": 0.9996006389776357
+}

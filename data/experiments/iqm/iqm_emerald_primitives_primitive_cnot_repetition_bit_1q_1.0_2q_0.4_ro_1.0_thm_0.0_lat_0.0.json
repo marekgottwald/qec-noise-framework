@@ -1,0 +1,67 @@
+{
+    "metadata": {
+        "circuit_name": "primitive_cnot_repetition_bit",
+        "start_time": "2026-11-29T20:24:14+00:00",
+        "end_time": "2026-11-29T20:24:15+00:00",
+        "execution_time": 0.07804799359291792,
+        "provider": "iqm",
+        "backend_name": "emerald",
+        "basis_gates": [
+            "id",
+            "r",
+            "cz"
+        ],
+        "noise_factors": {
+            "gate_1q": 1.0,
+            "gate_2q": 0.4,
+            "readout": 1.0,
+            "thermal": 0.0
+        },
+        "feedback_latency": 0.0,
+        "hpc_strategy": {
+            "method": "matrix_product_state",
+            "max_bond_dimension": null,
+            "parallel_jobs": 16,
+            "shots_per_job": 313,
+            "total_shots": 5008,
+            "threads_per_job": 8,
+            "total_threads": 128,
+            "base_seed": null
+        }
+    },
+    "counts": {
+        "111 00 00": 4481,
+        "110 00 00": 128,
+        "110 01 00": 108,
+        "101 00 00": 57,
+        "011 10 00": 46,
+        "011 00 00": 39,
+        "111 10 10": 25,
+        "111 10 00": 22,
+        "111 01 01": 20,
+        "111 11 00": 19,
+        "111 01 00": 17,
+        "111 00 01": 8,
+        "001 10 00": 7,
+        "111 00 10": 6,
+        "100 00 00": 3,
+        "100 01 00": 3,
+        "000 01 10": 2,
+        "001 11 10": 2,
+        "010 01 00": 2,
+        "101 10 00": 2,
+        "000 11 00": 1,
+        "001 00 00": 1,
+        "010 00 00": 1,
+        "010 01 10": 1,
+        "010 10 00": 1,
+        "101 01 00": 1,
+        "101 10 10": 1,
+        "110 01 01": 1,
+        "110 10 10": 1,
+        "111 00 11": 1,
+        "111 01 10": 1
+    },
+    "fidelity": 0.9185303514376997,
+    "fidelity_majority": 0.9952076677316294
+}

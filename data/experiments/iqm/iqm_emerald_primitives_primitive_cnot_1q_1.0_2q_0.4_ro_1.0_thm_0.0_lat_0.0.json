@@ -1,0 +1,38 @@
+{
+    "metadata": {
+        "circuit_name": "primitive_cnot",
+        "start_time": "2026-11-29T20:23:31+00:00",
+        "end_time": "2026-11-29T20:23:31+00:00",
+        "execution_time": 0.009222217835485935,
+        "provider": "iqm",
+        "backend_name": "emerald",
+        "basis_gates": [
+            "id",
+            "r",
+            "cz"
+        ],
+        "noise_factors": {
+            "gate_1q": 1.0,
+            "gate_2q": 0.4,
+            "readout": 1.0,
+            "thermal": 0.0
+        },
+        "feedback_latency": 0.0,
+        "hpc_strategy": {
+            "method": "matrix_product_state",
+            "max_bond_dimension": null,
+            "parallel_jobs": 16,
+            "shots_per_job": 313,
+            "total_shots": 5008,
+            "threads_per_job": 8,
+            "total_threads": 128,
+            "base_seed": null
+        }
+    },
+    "counts": {
+        "1": 4915,
+        "0": 93
+    },
+    "fidelity": 0.9814297124600639,
+    "fidelity_majority": null
+}

@@ -1,0 +1,52 @@
+{
+    "metadata": {
+        "circuit_name": "primitive_id_shor",
+        "start_time": "2026-11-28T22:50:59+00:00",
+        "end_time": "2026-11-28T22:51:00+00:00",
+        "execution_time": 0.4765551080927253,
+        "provider": "iqm",
+        "backend_name": "emerald",
+        "basis_gates": [
+            "id",
+            "r",
+            "cz"
+        ],
+        "noise_factors": {
+            "gate_1q": 0.0,
+            "gate_2q": 0.0,
+            "readout": 0.1,
+            "thermal": 0.0
+        },
+        "feedback_latency": 0.0,
+        "hpc_strategy": {
+            "method": "matrix_product_state",
+            "max_bond_dimension": null,
+            "parallel_jobs": 16,
+            "shots_per_job": 313,
+            "total_shots": 5008,
+            "threads_per_job": 8,
+            "total_threads": 128,
+            "base_seed": null
+        }
+    },
+    "counts": {
+        "000000000 00 00 00 00": 4951,
+        "000000100 00 00 00 00": 7,
+        "010000000 00 00 00 00": 6,
+        "000000110 00 00 00 01": 5,
+        "000100000 00 00 00 00": 5,
+        "100000000 00 00 00 00": 5,
+        "000000100 00 00 00 10": 4,
+        "000001000 00 00 00 00": 4,
+        "000100000 00 00 10 00": 4,
+        "001000000 00 00 00 00": 4,
+        "000000010 00 00 00 00": 3,
+        "000010000 00 00 00 00": 3,
+        "000000001 01 00 00 00": 2,
+        "000110000 00 00 01 00": 2,
+        "110000000 00 01 00 00": 2,
+        "000000001 00 00 00 00": 1
+    },
+    "fidelity": 0.9886182108626198,
+    "fidelity_majority": 1.0
+}
