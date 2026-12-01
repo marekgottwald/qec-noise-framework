@@ -31,6 +31,7 @@ class NoiseExperiment:
     with hardware-specific calibration data.
     """
 
+    # --- Initialization & State Management ---
     @classmethod
     def from_files(cls, json_path: str, qpy_path: str, circuit_name: str,
                    feedback_latency: float = 0.0, name: str = None) -> 'NoiseExperiment':
@@ -141,6 +142,8 @@ class NoiseExperiment:
         # Fallback to {provider}_{circuit_name} if no custom name is provided
         self.name = name if name else f"{self.provider}_{self.circuit.name}"
 
+
+    # --- Timing & Circuit Scheduling ---
     def _calculate_reset_lengths(self) -> list[float]:
         """
         Dynamically calculates active reset lengths for all physical qubits.
@@ -304,6 +307,8 @@ class NoiseExperiment:
         # We must use .copy() here to avoid binding the original to the working version
         self.circuit = self._original_circuit.copy()
 
+
+    # --- Thermal Relaxation Channel ---
     @staticmethod
     def _scale_thermal_times(t1: float, t2: float, thermal_factor: float) -> tuple[float, float]:
         """
@@ -332,7 +337,7 @@ class NoiseExperiment:
         Args:
             thermal_factor (float): Scaling factor for T1 and T2 times. Defaults to 1.0.
                                     - 1.0 = Default backend noise.
-                                    - >1.0 = Increased noise (shorter coherence times).
+                                    - \>1.0 = Increased noise (shorter coherence times).
                                     - <1.0 = Reduced noise (longer coherence times).
                                     - 0.0 = Thermal relaxation disabled.
 
@@ -370,6 +375,7 @@ class NoiseExperiment:
 
         return relaxation_pass
 
+    # --- Scalable Noise Model Construction ---
     def build_noise_model(self,
                           gate_1q_factor: float = 1.0,
                           gate_2q_factor: float = 1.0,
@@ -388,7 +394,7 @@ class NoiseExperiment:
             readout_factor (float): Scaling factor for readout errors. Defaults to 1.0.
             thermal_factor (float): Scaling factor for T1 and T2 times (thermal relaxation errors). Defaults to 1.0.
                                     - 1.0 = Default backend noise.
-                                    - >1.0 = Increased noise (shorter coherence times).
+                                    - \>1.0 = Increased noise (shorter coherence times).
                                     - <1.0 = Reduced noise (longer coherence times).
                                     - 0.0 = Thermal relaxation disabled.
 
