@@ -24,6 +24,9 @@ TARGET_PREFIXES=(
     # "ibm_boston_primitives"
     # "ionq_forte_enterprise_1_primitives"
     # "iqm_emerald_primitives"
+    # "ibm_boston_3xcnot"
+    # "ionq_forte_enterprise_1_3xcnot"
+    # "iqm_emerald_3xcnot"
 )
 
 # Circuits to simulate
@@ -47,6 +50,7 @@ CIRCUIT_NAMES=(
     # "primitive_cnot"
     # "primitive_cnot_repetition_bit"
     # "primitive_cnot_shor"
+    # "primitive_cnot_3x_uncorrected"
 )
 
 # Scaling factors

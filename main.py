@@ -96,7 +96,7 @@ def compute_fidelities(counts: dict[str, int], circuit_name: str) -> tuple[float
         return strict_shots / total_shots, None
 
     if 'primitive_not' in name or 'primitive_cnot' in name:
-        if 'repetition_bit' in name:
+        if 'repetition_bit' in name or '3x_uncorrected' in name:
             strict_shots = sum(c for s, c in counts.items() if s.split()[0] == '111')
             majority_shots = sum(c for s, c in counts.items() if s.split()[0].count('1') >= 2)
             return strict_shots / total_shots, majority_shots / total_shots
