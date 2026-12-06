@@ -2,9 +2,10 @@
 Command-Line Interface for Quantum Noise Simulations.
 
 This script serves as the primary entry point for executing batch simulations
-of quantum error correction (QEC) circuits. It bridges the extracted hardware data
-(transpiled circuits and JSON properties) with the AerSimulator, utilizing CPU-based
-Matrix Product State (MPS) execution optimized for multi-core HPC environments.
+of baseline and quantum error correction (QEC) circuits. It bridges the extracted
+hardware data (transpiled circuits and JSON properties) with the AerSimulator,
+utilizing CPU-based Matrix Product State (MPS) execution optimized for multi-core
+HPC environments.
 
 Example usage:
     # Run with MPS (exact, no bond truncation):
