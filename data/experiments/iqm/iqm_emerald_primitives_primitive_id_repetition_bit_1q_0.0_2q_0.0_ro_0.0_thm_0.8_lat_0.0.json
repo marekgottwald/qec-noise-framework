@@ -1,9 +1,9 @@
 {
     "metadata": {
         "circuit_name": "primitive_id_repetition_bit",
-        "start_time": "2026-11-29T05:25:52+00:00",
-        "end_time": "2026-11-29T05:25:52+00:00",
-        "execution_time": 0.046860086265951395,
+        "start_time": "2026-12-02T21:19:16+00:00",
+        "end_time": "2026-12-02T21:19:16+00:00",
+        "execution_time": 0.0451533067971468,
         "provider": "iqm",
         "backend_name": "emerald",
         "basis_gates": [
@@ -30,10 +30,10 @@
         }
     },
     "counts": {
-        "000 00": 4962,
-        "001 01": 27,
-        "100 10": 19
+        "000 00": 4968,
+        "001 01": 24,
+        "100 10": 16
     },
-    "fidelity": 0.990814696485623,
+    "fidelity": 0.9920127795527156,
     "fidelity_majority": 1.0
 }

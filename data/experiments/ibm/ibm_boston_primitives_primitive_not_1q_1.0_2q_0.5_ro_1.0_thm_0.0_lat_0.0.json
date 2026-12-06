@@ -1,9 +1,9 @@
 {
     "metadata": {
         "circuit_name": "primitive_not",
-        "start_time": "2026-11-29T20:05:15+00:00",
-        "end_time": "2026-11-29T20:05:16+00:00",
-        "execution_time": 0.046825638972222805,
+        "start_time": "2026-12-02T15:50:25+00:00",
+        "end_time": "2026-12-02T15:50:25+00:00",
+        "execution_time": 0.005750223994255066,
         "provider": "ibm",
         "backend_name": "ibm_boston",
         "basis_gates": [
@@ -32,9 +32,9 @@
         }
     },
     "counts": {
-        "1": 4988,
-        "0": 20
+        "1": 4985,
+        "0": 23
     },
-    "fidelity": 0.9960063897763578,
+    "fidelity": 0.9954073482428115,
     "fidelity_majority": null
 }

@@ -1,9 +1,9 @@
 {
     "metadata": {
         "circuit_name": "primitive_cnot",
-        "start_time": "2026-11-28T22:53:44+00:00",
-        "end_time": "2026-11-28T22:53:44+00:00",
-        "execution_time": 0.004393516108393669,
+        "start_time": "2026-12-02T14:29:45+00:00",
+        "end_time": "2026-12-02T14:29:45+00:00",
+        "execution_time": 0.08905844297260046,
         "provider": "iqm",
         "backend_name": "emerald",
         "basis_gates": [
@@ -30,9 +30,9 @@
         }
     },
     "counts": {
-        "1": 4986,
-        "0": 22
+        "1": 4996,
+        "0": 12
     },
-    "fidelity": 0.9956070287539937,
+    "fidelity": 0.9976038338658147,
     "fidelity_majority": null
 }

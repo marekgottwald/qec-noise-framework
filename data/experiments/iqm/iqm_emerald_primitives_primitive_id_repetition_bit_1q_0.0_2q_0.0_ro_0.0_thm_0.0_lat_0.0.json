@@ -1,9 +1,9 @@
 {
     "metadata": {
         "circuit_name": "primitive_id_repetition_bit",
-        "start_time": "2026-11-28T21:45:21+00:00",
-        "end_time": "2026-11-28T21:45:22+00:00",
-        "execution_time": 0.11342817032709718,
+        "start_time": "2026-12-02T13:22:39+00:00",
+        "end_time": "2026-12-02T13:22:39+00:00",
+        "execution_time": 0.02363088820129633,
         "provider": "iqm",
         "backend_name": "emerald",
         "basis_gates": [

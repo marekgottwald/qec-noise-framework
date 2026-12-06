@@ -1,21 +1,16 @@
 """
-Offline Target Reconstruction, Circuit Rendering, and Layout QA Utilities.
+Offline Target Reconstruction and Layout QA Utilities.
 
-Provides shared helper classes and functions for offline transpilation,
-circuit diagram export, and hardware calibration validation (IQM T1/T2 QA)
-across frozen IBM, IonQ, and IQM backend snapshots without requiring live
-cloud API access.
+Provides shared helper classes and functions for offline transpilation
+and hardware calibration validation (IQM T1/T2 QA) across frozen IBM,
+IonQ, and IQM backend snapshots without requiring live cloud API access.
 """
 
 from __future__ import annotations
 
 import ast
-import os
 from typing import Any
 
-import matplotlib.pyplot as plt
-from IPython.display import display
-from qiskit import QuantumCircuit
 from qiskit.circuit import Delay, IfElseOp, Measure, Parameter, Reset
 from qiskit.circuit.library import CZGate, ECRGate, RGate, RZGate, SXGate, XGate
 from qiskit.transpiler import InstructionProperties, Target
@@ -39,6 +34,10 @@ def build_offline_target(harvested_data: dict[str, Any]) -> TargetWrapper:
     """
     Reconstructs a calibrated Qiskit Target from a harvested *_data.json dictionary.
 
+    Qubits lacking T1 or T2 calibration are excluded from 2Q coupling edges and
+    penalized with 1Q gate error=1.0 to prevent routing onto uncalibrated qubits
+    while preserving ApplyLayout compatibility.
+
     Args:
         harvested_data (dict[str, Any]): Normalized backend calibration dictionary.
 
@@ -50,6 +49,14 @@ def build_offline_target(harvested_data: dict[str, Any]) -> TargetWrapper:
     properties = harvested_data['properties']
     gate_errors = properties['gate_errors']
     gate_lengths = properties['gate_lengths']
+
+    # Identify qubits lacking T1 or T2 calibration (e.g., uncalibrated IQM qubits)
+    t1s = properties.get('t1s', [])
+    t2s = properties.get('t2s', [])
+    uncalibrated_qubits = {
+        qubit for qubit in range(num_qubits)
+        if (qubit < len(t1s) and t1s[qubit] is None) or (qubit < len(t2s) and t2s[qubit] is None)
+    }
 
     target = Target(num_qubits=num_qubits, dt=dt)
 
@@ -66,6 +73,7 @@ def build_offline_target(harvested_data: dict[str, Any]) -> TargetWrapper:
         'zz': ZZGate(Parameter('theta')),
     }
 
+    # Populate 1Q and 2Q basis gates with calibrated durations and error rates
     for gate_name in harvested_data['basis_gates']:
         if gate_name == 'id':
             continue
@@ -78,15 +86,24 @@ def build_offline_target(harvested_data: dict[str, Any]) -> TargetWrapper:
         if gate_name not in gate_map or gate_name not in gate_errors:
             continue
 
-        instruction_properties = {
-            tuple(ast.literal_eval(qubit_key)): InstructionProperties(
+        instruction_properties = {}
+        for qubit_key, error in gate_errors[gate_name].items():
+            qubits = tuple(ast.literal_eval(qubit_key))
+            has_uncalibrated = any(q in uncalibrated_qubits for q in qubits)
+
+            # Skip 2Q edges touching uncalibrated qubits so SABRE cannot route onto them;
+            # keep 1Q gates in Target (required by ApplyLayout) but penalize them with error=1.0
+            if len(qubits) > 1 and has_uncalibrated:
+                continue
+
+            instruction_properties[qubits] = InstructionProperties(
                 duration=gate_lengths[gate_name][qubit_key],
-                error=error
+                error=1.0 if has_uncalibrated else error,
             )
-            for qubit_key, error in gate_errors[gate_name].items()
-        }
         target.add_instruction(gate_map[gate_name], instruction_properties)
 
+    # Add measurement, structural, and control-flow instructions for all qubits
+    # (required for Qiskit's ApplyLayout pass consistency)
     target.add_instruction(
         Measure(),
         {
@@ -108,46 +125,6 @@ def build_offline_target(harvested_data: dict[str, Any]) -> TargetWrapper:
     target.add_instruction(IfElseOp, name='if_else')
 
     return TargetWrapper(target)
-
-
-# --- Circuit Visualization ---
-def save_and_display_circuit(
-    circuit: QuantumCircuit,
-    file_stem: str,
-    figures_dir: str,
-    project_root: str,
-    subdir: str = "",
-    show_plot: bool = True,
-) -> None:
-    """
-    Renders, optionally displays, and saves a circuit diagram in both PDF and PNG formats.
-
-    Args:
-        circuit (QuantumCircuit): The quantum circuit to render.
-        file_stem (str): Output filename without file extension.
-        figures_dir (str): Base output directory for rendered circuit diagrams.
-        project_root (str): Absolute path to the repository root for clean relative logging.
-        subdir (str): Optional subdirectory relative to figures_dir. Defaults to "".
-        show_plot (bool): If True, displays the rendered figure in the notebook output. Defaults to True.
-
-    Returns:
-        None: Saves diagrams to disk, prints the output path, and optionally displays the figure.
-    """
-    target_dir = os.path.join(figures_dir, subdir) if subdir else figures_dir
-    os.makedirs(target_dir, exist_ok=True)
-
-    figure = circuit.draw(output='mpl', fold=-1)
-    pdf_path = os.path.join(target_dir, f'{file_stem}.pdf')
-    png_path = os.path.join(target_dir, f'{file_stem}.png')
-    figure.savefig(pdf_path, bbox_inches='tight')
-    figure.savefig(png_path, dpi=300, bbox_inches='tight')
-
-    rel_dir = os.path.relpath(target_dir, project_root)
-    print(f"  Saved: '{os.path.join(rel_dir, file_stem)}.{{pdf,png}}'")
-
-    if show_plot:
-        display(figure)
-    plt.close(figure)
 
 
 # --- Layout Quality Assurance ---

@@ -4,7 +4,9 @@ PSEUDO-THRESHOLD / BREAK-EVEN SUMMARY (PRIMITIVE_CNOT, 1Q_2Q, STRICT)
 
 Backend: IBM (Boston)
 ----------------------------------
-  --> No protocol exceeded baseline (all QEC codes strictly below baseline).
+  * Bit-Flip Repetition: Inconclusive fluctuation at 1 point(s) (within finite-sampling error, diff <= 2-sigma):
+      lambda = 0.8     | F_logical = 0.99900 ~ F_baseline = 0.99880 (diff = +0.00020 <= 2*sigma = 0.00132)
+  --> No statistically significant QEC advantage detected (all deviations <= 2-sigma).
 
 Backend: IQM (Emerald)
 ----------------------------------

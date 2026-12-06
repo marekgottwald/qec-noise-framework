@@ -1,9 +1,9 @@
 {
     "metadata": {
         "circuit_name": "primitive_not",
-        "start_time": "2026-11-30T17:01:31+00:00",
-        "end_time": "2026-11-30T17:01:32+00:00",
-        "execution_time": 0.007426124066114426,
+        "start_time": "2026-12-02T17:27:33+00:00",
+        "end_time": "2026-12-02T17:27:33+00:00",
+        "execution_time": 0.006974462419748306,
         "provider": "ionq",
         "backend_name": "qpu.forte-enterprise-1",
         "basis_gates": [
@@ -30,9 +30,9 @@
         }
     },
     "counts": {
-        "1": 4995,
-        "0": 13
+        "1": 4991,
+        "0": 17
     },
-    "fidelity": 0.9974041533546326,
+    "fidelity": 0.9966054313099042,
     "fidelity_majority": null
 }

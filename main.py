@@ -10,7 +10,7 @@ Example usage:
     # Run with MPS (exact, no bond truncation):
     python main.py \
         --target-prefix ibm_boston \
-        --circuit-name teleportation_steane \
+        --circuit-name teleportation_shor \
         --gate-1q-factor 1.0 \
         --gate-2q-factor 1.0 \
         --readout-factor 1.0 \
@@ -18,12 +18,12 @@ Example usage:
         --feedback-latency 160e-9 \
         --shots 1024 \
         --threads 32 \
-        --name ibm_teleportation_steane_example
+        --name ibm_teleportation_shor_example
 
     # Run with MPS and truncated bond dimension (e.g. for GHZ states):
     python main.py \
         --target-prefix ibm_boston \
-        --circuit-name ghz_steane \
+        --circuit-name ghz_shor \
         --gate-1q-factor 1.0 \
         --gate-2q-factor 1.0 \
         --readout-factor 1.0 \
@@ -32,7 +32,7 @@ Example usage:
         --max-bond-dimension 64 \
         --shots 1024 \
         --threads 32 \
-        --name ibm_ghz_steane_example
+        --name ibm_ghz_shor_example
 """
 
 from __future__ import annotations
@@ -51,6 +51,21 @@ from src.noise_modeling import NoiseExperiment
 
 
 # --- Fidelity Evaluation ---
+def _compute_shor_parities(bitstring: str) -> tuple[int, int, int]:
+    """
+    Computes the modulo-2 parities of the three 3-qubit blocks in a 9-qubit
+    Shor code readout bitstring.
+
+    Args:
+        bitstring (str): Raw measurement bitstring from Qiskit counts.
+
+    Returns:
+        tuple[int, int, int]: Parities (0 = even, 1 = odd) for each 3-qubit block.
+    """
+    b = bitstring.split()[0]
+    return (b[0:3].count('1') % 2, b[3:6].count('1') % 2, b[6:9].count('1') % 2)
+
+
 def compute_fidelities(counts: dict[str, int], circuit_name: str) -> tuple[float | None, float | None]:
     """
     Calculates strict state fidelity and classical majority-vote logical fidelity
@@ -62,7 +77,7 @@ def compute_fidelities(counts: dict[str, int], circuit_name: str) -> tuple[float
 
     Returns:
         tuple[float | None, float | None]: (fidelity, fidelity_majority), where
-            fidelity_majority is None for unprotected 1-qubit baseline primitives.
+            fidelity_majority is None for unprotected baselines and teleportation.
     """
     total_shots = sum(counts.values())
     if total_shots == 0:
@@ -71,6 +86,35 @@ def compute_fidelities(counts: dict[str, int], circuit_name: str) -> tuple[float
     name = circuit_name.lower()
 
     if 'ghz' in name:
+        if 'shor' in name:
+            # 27-bit transversal X-basis readout: three 9-qubit Shor blocks
+            strict_shots = 0
+            majority_shots = 0
+            for s, c in counts.items():
+                b = s.split()[0]
+                block_parities = [_compute_shor_parities(b[i:i + 9]) for i in (0, 9, 18)]
+                if all(p == (0, 0, 0) for p in block_parities) or all(p == (1, 1, 1) for p in block_parities):
+                    strict_shots += c
+                # Decode each 9-qubit block to 1 logical bit via majority vote over its 3 sub-block parities
+                logical_bits = [1 if sum(p) >= 2 else 0 for p in block_parities]
+                if logical_bits in ([0, 0, 0], [1, 1, 1]):
+                    majority_shots += c
+            return strict_shots / total_shots, majority_shots / total_shots
+
+        if 'repetition' in name:
+            # 9-bit readout: three 3-qubit repetition blocks
+            strict_shots = 0
+            majority_shots = 0
+            for s, c in counts.items():
+                b = s.split()[0]
+                if b in ('000000000', '111111111'):
+                    strict_shots += c
+                logical_bits = [1 if b[i:i + 3].count('1') >= 2 else 0 for i in (0, 3, 6)]
+                if logical_bits in ([0, 0, 0], [1, 1, 1]):
+                    majority_shots += c
+            return strict_shots / total_shots, majority_shots / total_shots
+
+        # Unprotected baseline ghz (3-bit readout)
         success_shots = sum(c for s, c in counts.items() if s.split()[0] in ('000', '111'))
         return success_shots / total_shots, None
 
@@ -84,12 +128,8 @@ def compute_fidelities(counts: dict[str, int], circuit_name: str) -> tuple[float
             majority_shots = sum(c for s, c in counts.items() if s.split()[0].count('0') >= 2)
             return strict_shots / total_shots, majority_shots / total_shots
         if 'shor' in name:
-            strict_shots = sum(c for s, c in counts.items() if s.split()[0] == '000000000')
-            # Outer phase-code representatives are readout[0], readout[3], readout[6] -> indices [-1], [-4], [-7]
-            majority_shots = sum(
-                c for s, c in counts.items()
-                if [s.split()[0][-1], s.split()[0][-4], s.split()[0][-7]].count('0') >= 2
-            )
+            strict_shots = sum(c for s, c in counts.items() if _compute_shor_parities(s) == (0, 0, 0))
+            majority_shots = sum(c for s, c in counts.items() if sum(_compute_shor_parities(s)) <= 1)
             return strict_shots / total_shots, majority_shots / total_shots
         # Unprotected baseline primitive_id (1-bit readout)
         strict_shots = sum(c for s, c in counts.items() if s.split()[0] == '0')
@@ -101,12 +141,8 @@ def compute_fidelities(counts: dict[str, int], circuit_name: str) -> tuple[float
             majority_shots = sum(c for s, c in counts.items() if s.split()[0].count('1') >= 2)
             return strict_shots / total_shots, majority_shots / total_shots
         if 'shor' in name:
-            # Qiskit little-endian: readout[0]=1, readout[3]=1, readout[6]=1 -> '001001001'
-            strict_shots = sum(c for s, c in counts.items() if s.split()[0] == '001001001')
-            majority_shots = sum(
-                c for s, c in counts.items()
-                if [s.split()[0][-1], s.split()[0][-4], s.split()[0][-7]].count('1') >= 2
-            )
+            strict_shots = sum(c for s, c in counts.items() if _compute_shor_parities(s) == (1, 1, 1))
+            majority_shots = sum(c for s, c in counts.items() if sum(_compute_shor_parities(s)) >= 2)
             return strict_shots / total_shots, majority_shots / total_shots
         # Unprotected baseline primitive_not / primitive_cnot (1-bit readout)
         strict_shots = sum(c for s, c in counts.items() if s.split()[0] == '1')
@@ -328,7 +364,7 @@ if __name__ == '__main__':
 
     # Identity (mandatory)
     parser.add_argument('--target-prefix', type=str, required=True, help="Root name of data files (e.g., ibm_boston)")
-    parser.add_argument('--circuit-name', type=str, required=True, help="Circuit name (e.g., ghz_steane)")
+    parser.add_argument('--circuit-name', type=str, required=True, help="Circuit name (e.g., ghz_shor)")
 
     # Noise parameters
     parser.add_argument('--gate-1q-factor', type=float, default=1.0, help="1Q gate error scaling (default: 1.0)")

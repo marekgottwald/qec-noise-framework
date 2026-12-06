@@ -1,9 +1,9 @@
 {
     "metadata": {
         "circuit_name": "primitive_id",
-        "start_time": "2026-11-28T23:11:54+00:00",
-        "end_time": "2026-11-28T23:11:54+00:00",
-        "execution_time": 0.005471574142575264,
+        "start_time": "2026-12-02T14:42:34+00:00",
+        "end_time": "2026-12-02T14:42:35+00:00",
+        "execution_time": 0.0049280812963843346,
         "provider": "ionq",
         "backend_name": "qpu.forte-enterprise-1",
         "basis_gates": [

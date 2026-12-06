@@ -2,11 +2,15 @@
 Quantum Circuit Processing and Optimization Tools.
 
 This module provides utilities for noise-adaptive transpilation, stochastic 
-layout optimization, and heuristic error estimation. It facilitates hardware-specific 
-refinements for IonQ backends, including native gate reconstruction, 
-unitary transformation, and circuit pruning.
+layout optimization, heuristic error estimation, and circuit diagram export. 
+It also facilitates hardware-specific refinements for IonQ backends, including 
+native gate reconstruction, unitary transformation, and circuit pruning.
 """
 
+import os
+
+from IPython.display import display
+import matplotlib.pyplot as plt
 import numpy as np
 import numpy.typing as npt
 import pandas as pd
@@ -639,3 +643,43 @@ def profile_transpilation_variance(circuit: QuantumCircuit,
         })
 
     return pd.DataFrame(profiling_records)
+
+
+# --- Circuit Visualization ---
+def save_and_display_circuit(
+    circuit: QuantumCircuit,
+    file_stem: str,
+    figures_dir: str,
+    project_root: str,
+    subdir: str = "",
+    show_plot: bool = True,
+) -> None:
+    """
+    Renders, optionally displays, and saves a circuit diagram in both PDF and PNG formats.
+
+    Args:
+        circuit (QuantumCircuit): The quantum circuit to render.
+        file_stem (str): Output filename without file extension.
+        figures_dir (str): Base output directory for rendered circuit diagrams.
+        project_root (str): Absolute path to the repository root for clean relative logging.
+        subdir (str): Optional subdirectory relative to figures_dir. Defaults to "".
+        show_plot (bool): If True, displays the rendered figure in the notebook output. Defaults to True.
+
+    Returns:
+        None: Saves diagrams to disk, prints the output path, and optionally displays the figure.
+    """
+    target_dir = os.path.join(figures_dir, subdir) if subdir else figures_dir
+    os.makedirs(target_dir, exist_ok=True)
+
+    figure = circuit.draw(output='mpl', fold=-1)
+    pdf_path = os.path.join(target_dir, f'{file_stem}.pdf')
+    png_path = os.path.join(target_dir, f'{file_stem}.png')
+    figure.savefig(pdf_path, bbox_inches='tight')
+    figure.savefig(png_path, dpi=300, bbox_inches='tight')
+
+    rel_dir = os.path.relpath(target_dir, project_root)
+    print(f"  Saved: '{os.path.join(rel_dir, file_stem)}.{{pdf,png}}'")
+
+    if show_plot:
+        display(figure)
+    plt.close(figure)

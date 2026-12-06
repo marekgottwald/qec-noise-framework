@@ -328,7 +328,7 @@ class NoiseExperiment:
         return t1_scaled, t2_scaled
     
     def build_relaxation_pass(self, thermal_factor: float = 1.0) -> RelaxationNoisePass | None:
-        """
+        r"""
         Constructs a RelaxationNoisePass tailored to the circuit's layout and scaled thermal times.
 
         This pass automatically injects correctly calibrated thermal relaxation errors into all 
@@ -381,7 +381,7 @@ class NoiseExperiment:
                           gate_2q_factor: float = 1.0,
                           readout_factor: float = 1.0,
                           thermal_factor: float = 1.0) -> NoiseModel:
-        """
+        r"""
         Constructs a custom noise model based on extracted backend properties with scalable error factors.
 
         This function extracts gate lengths, error rates, and thermal relaxation times (T1, T2)

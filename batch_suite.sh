@@ -139,6 +139,7 @@ do
             # Skip simulation if the final merged result already exists
             if [ -f "$DIRECTORY/${OUTPUT_NAME}.json" ]; then
                 echo "[$CURRENT_EXPERIMENT / $TOTAL_EXPERIMENTS] Skipping (already exists): ${OUTPUT_NAME}.json"
+                echo
                 CURRENT_EXPERIMENT=$((CURRENT_EXPERIMENT + 1))
                 continue
             fi

@@ -1,9 +1,9 @@
 {
     "metadata": {
         "circuit_name": "primitive_cnot",
-        "start_time": "2026-11-30T10:46:20+00:00",
-        "end_time": "2026-11-30T10:46:21+00:00",
-        "execution_time": 0.02470333967357874,
+        "start_time": "2026-12-02T17:14:49+00:00",
+        "end_time": "2026-12-02T17:14:49+00:00",
+        "execution_time": 0.02509055007249117,
         "provider": "ibm",
         "backend_name": "ibm_boston",
         "basis_gates": [
@@ -32,9 +32,8 @@
         }
     },
     "counts": {
-        "1": 5005,
-        "0": 3
+        "1": 5008
     },
-    "fidelity": 0.9994009584664537,
+    "fidelity": 1.0,
     "fidelity_majority": null
 }

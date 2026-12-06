@@ -1,9 +1,9 @@
 {
     "metadata": {
         "circuit_name": "primitive_cnot_repetition_bit",
-        "start_time": "2026-11-28T21:34:29+00:00",
-        "end_time": "2026-11-28T21:34:30+00:00",
-        "execution_time": 0.07414355967193842,
+        "start_time": "2026-12-02T13:13:35+00:00",
+        "end_time": "2026-12-02T13:13:36+00:00",
+        "execution_time": 0.11533506400883198,
         "provider": "ibm",
         "backend_name": "ibm_boston",
         "basis_gates": [
@@ -32,9 +32,10 @@
         }
     },
     "counts": {
-        "111 00 00": 5007,
-        "111 10 00": 1
+        "111 00": 5006,
+        "110 01": 1,
+        "111 10": 1
     },
-    "fidelity": 1.0,
+    "fidelity": 0.9998003194888179,
     "fidelity_majority": 1.0
 }

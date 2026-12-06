@@ -1,9 +1,9 @@
 {
     "metadata": {
         "circuit_name": "primitive_id_repetition_bit",
-        "start_time": "2026-11-29T19:35:37+00:00",
-        "end_time": "2026-11-29T19:35:37+00:00",
-        "execution_time": 0.02662018220871687,
+        "start_time": "2026-12-02T15:20:36+00:00",
+        "end_time": "2026-12-02T15:20:36+00:00",
+        "execution_time": 0.04135598614811897,
         "provider": "ibm",
         "backend_name": "ibm_boston",
         "basis_gates": [
@@ -32,13 +32,15 @@
         }
     },
     "counts": {
-        "000 00": 4954,
+        "000 00": 4946,
         "001 01": 18,
-        "100 10": 13,
+        "100 10": 14,
+        "010 00": 12,
         "001 00": 9,
-        "010 00": 9,
-        "100 00": 5
+        "000 01": 3,
+        "100 00": 3,
+        "110 10": 3
     },
-    "fidelity": 0.9892172523961661,
-    "fidelity_majority": 1.0
+    "fidelity": 0.9882188498402555,
+    "fidelity_majority": 0.9994009584664537
 }

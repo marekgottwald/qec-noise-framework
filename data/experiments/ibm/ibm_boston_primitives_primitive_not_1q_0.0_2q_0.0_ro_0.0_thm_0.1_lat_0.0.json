@@ -1,9 +1,9 @@
 {
     "metadata": {
         "circuit_name": "primitive_not",
-        "start_time": "2026-11-29T00:10:56+00:00",
-        "end_time": "2026-11-29T00:10:56+00:00",
-        "execution_time": 0.009115641005337238,
+        "start_time": "2026-12-02T20:58:59+00:00",
+        "end_time": "2026-12-02T20:58:59+00:00",
+        "execution_time": 0.0466146320104599,
         "provider": "ibm",
         "backend_name": "ibm_boston",
         "basis_gates": [

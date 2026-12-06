@@ -1,9 +1,9 @@
 {
     "metadata": {
         "circuit_name": "primitive_id",
-        "start_time": "2026-11-30T02:18:38+00:00",
-        "end_time": "2026-11-30T02:18:38+00:00",
-        "execution_time": 0.008121504914015532,
+        "start_time": "2026-12-02T22:25:59+00:00",
+        "end_time": "2026-12-02T22:26:00+00:00",
+        "execution_time": 0.01205242145806551,
         "provider": "iqm",
         "backend_name": "emerald",
         "basis_gates": [

@@ -1,9 +1,9 @@
 {
     "metadata": {
         "circuit_name": "primitive_cnot_repetition_bit",
-        "start_time": "2026-11-28T21:49:53+00:00",
-        "end_time": "2026-11-28T21:49:53+00:00",
-        "execution_time": 0.05649668304249644,
+        "start_time": "2026-12-02T13:27:12+00:00",
+        "end_time": "2026-12-02T13:27:12+00:00",
+        "execution_time": 0.13695596624165773,
         "provider": "iqm",
         "backend_name": "emerald",
         "basis_gates": [
@@ -30,12 +30,9 @@
         }
     },
     "counts": {
-        "111 00 00": 4997,
-        "111 01 01": 4,
-        "111 10 10": 3,
-        "110 01 00": 2,
-        "111 01 00": 1,
-        "111 11 00": 1
+        "111 00": 5006,
+        "011 10": 1,
+        "110 01": 1
     },
     "fidelity": 0.9996006389776357,
     "fidelity_majority": 1.0

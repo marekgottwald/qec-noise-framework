@@ -1,9 +1,9 @@
 {
     "metadata": {
         "circuit_name": "primitive_id_repetition_bit",
-        "start_time": "2026-11-29T21:56:06+00:00",
-        "end_time": "2026-11-29T21:56:06+00:00",
-        "execution_time": 0.028653221670538187,
+        "start_time": "2026-12-02T22:04:04+00:00",
+        "end_time": "2026-12-02T22:04:05+00:00",
+        "execution_time": 0.022639451548457146,
         "provider": "ibm",
         "backend_name": "ibm_boston",
         "basis_gates": [
