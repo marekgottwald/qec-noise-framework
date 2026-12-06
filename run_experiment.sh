@@ -5,16 +5,16 @@
 
 # Example usage:
 #   # Run with MPS (exact, no bond truncation):
-#   ./run_experiment.sh ibm_boston teleportation_steane ibm_teleport_steane_example 1.0 1.0 1.0 1.0 160e-9
+#   ./run_experiment.sh ibm_boston teleportation_shor ibm_teleport_shor_example 1.0 1.0 1.0 1.0 160e-9
 #
 #   # Run with MPS and truncated bond dimension (e.g. for GHZ states):
-#   BOND_DIM_OVERRIDE=64 ./run_experiment.sh ibm_boston ghz_steane ibm_ghz_steane_example 1.0 1.0 1.0 1.0 160e-9
+#   BOND_DIM_OVERRIDE=64 ./run_experiment.sh ibm_boston ghz_shor ibm_ghz_shor_example 1.0 1.0 1.0 1.0 160e-9
 
 
 # --- Command-Line Arguments ---
 # Identity (mandatory)
 TARGET_PREFIX=${1:?Error: Target prefix missing (e.g., ibm_boston)}
-CIRCUIT_NAME=${2:?Error: Circuit name missing (e.g., ghz_steane)}
+CIRCUIT_NAME=${2:?Error: Circuit name missing (e.g., ghz_shor)}
 OUTPUT_NAME=${3:?Error: Output filename missing (e.g., ibm_ghz_example)}
 
 # Noise parameters

@@ -9,8 +9,8 @@ and compiles a unified JSON dataset.
 Example usage:
     python merge_results.py \
         --target-prefix ibm_boston \
-        --batch-prefix batch_ibm_teleport_steane_example_part_ \
-        --output-name ibm_teleport_steane_example
+        --batch-prefix batch_ibm_teleport_shor_example_part_ \
+        --output-name ibm_teleport_shor_example
 """
 
 import argparse
