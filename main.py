@@ -164,12 +164,13 @@ def run_simulation(
     thermal_factor: float,
     feedback_latency: float,
     # Execution parameters
-    max_bond_dimension: int = None,
+    max_bond_dimension: int | None = None,
     shots: int = 1024,
     threads: int = 32,
     seed: int = 42,
-    # Custom experiment name
-    name: str = None
+    # Output configuration
+    output_dir: str | None = None,
+    name: str | None = None
 ) -> None:
     """
     Initializes and executes a noise simulation for a specific hardware target.
@@ -188,15 +189,17 @@ def run_simulation(
         thermal_factor (float): Scaling factor for thermal relaxation error rates (T1 and T2 damping).
         feedback_latency (float): Classical feedback latency applied before dynamic if_else
                                   instructions (in seconds).
-        max_bond_dimension (int, optional): Maximum bond dimension for MPS. If None, SVD is exact.
+        max_bond_dimension (int | None, optional): Maximum bond dimension for MPS. If None, SVD is exact.
         shots (int): Number of measurement shots to simulate. Defaults to 1024.
         threads (int): Number of OpenMP CPU threads for parallel execution. Defaults to 32.
         seed (int): Random seed for Haar state parameter generation. Defaults to 42.
-        name (str, optional): Custom name for the experiment instance.
-                              If None, it is derived automatically. Defaults to None.
+        output_dir (str | None, optional): Target directory for output JSON files.
+                                           If None, defaults to data/experiments/<provider>.
+        name (str | None, optional): Custom name for the experiment instance.
+                                     If None, it is derived automatically. Defaults to None.
 
     Returns:
-        None: The function writes the results and metadata directly to the disk.
+        None: The function writes the results and metadata directly to disk.
     """
     # Construct data paths based on project structure
     provider_folder = target_prefix.split('_')[0]
@@ -317,7 +320,7 @@ def run_simulation(
     fidelity, fidelity_majority = compute_fidelities(counts, circuit_name)
 
     # Save the results and metadata
-    directory = os.path.join('data', 'experiments', provider_folder)
+    directory = output_dir if output_dir is not None else os.path.join('data', 'experiments', provider_folder)
     os.makedirs(directory, exist_ok=True)
     filepath = os.path.join(directory, f'{experiment.name}_results.json')
     end_time = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
@@ -380,7 +383,8 @@ if __name__ == '__main__':
     parser.add_argument('--threads', type=int, default=32, help="Number of OpenMP CPU threads for parallel execution (default: 32)")
     parser.add_argument('--seed', type=int, default=42, help="Random seed for Haar state generation (default: 42)")
 
-    # Custom experiment name
+    # Output configuration
+    parser.add_argument('--output-dir', type=str, default=None, help="Target directory for output JSON files (defaults to data/experiments/<provider>)")
     parser.add_argument('--name', type=str, default=None, help="Custom experiment name (also used as filename)")
 
     args = parser.parse_args()
@@ -397,5 +401,6 @@ if __name__ == '__main__':
         shots=args.shots,
         threads=args.threads,
         seed=args.seed,
+        output_dir=args.output_dir,
         name=args.name
     )

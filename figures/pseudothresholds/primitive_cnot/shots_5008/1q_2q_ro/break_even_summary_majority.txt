@@ -1,5 +1,5 @@
 =================================================================================================================
-PSEUDO-THRESHOLD / BREAK-EVEN SUMMARY (PRIMITIVE_CNOT, 1Q_2Q_RO, MAJORITY)
+PSEUDO-THRESHOLD / BREAK-EVEN SUMMARY (PRIMITIVE_CNOT, SHOTS_5008\1Q_2Q_RO, MAJORITY)
 =================================================================================================================
 
 Backend: IBM (Boston)

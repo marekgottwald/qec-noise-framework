@@ -10,42 +10,6 @@ utilizing dynamic circuit instructions (classical feed-forward).
 
 from qiskit import ClassicalRegister, QuantumCircuit, QuantumRegister
 from qiskit.circuit import Parameter
-from qiskit.circuit.classical import expr
-
-
-# --- Classical Logic Helpers ---
-def _build_parity_expression(bits: list) -> expr.Expr:
-    """
-    Builds a Qiskit expression for the Parity (XOR) of an arbitrary number of classical bits.
-    Iteratively chains bit_xor operations. Useful for classical feedback in teleportation.
-
-    Args:
-        bits (list): A list of classical bit references (e.g., from a ClassicalRegister).
-
-    Returns:
-        expr.Expr: The Qiskit logical expression representing the XOR of all input bits.
-    """
-    parity_expr = expr.lift(bits[0])
-    for clbit in bits[1:]:
-        parity_expr = expr.bit_xor(clbit, parity_expr)
-    return parity_expr
-
-
-def _build_majority_expression(bits: list) -> expr.Expr:
-    """
-    Builds a Qiskit expression for the majority vote of 3 classical bits.
-    Returns True (1) if at least two of the three bits are 1.
-
-    Args:
-        bits (list): A list of 3 classical bit references (e.g., from a ClassicalRegister).
-
-    Returns:
-        expr.Expr: The Qiskit logical expression representing the majority vote.
-    """
-    and_01 = expr.bit_and(bits[0], bits[1])
-    and_12 = expr.bit_and(bits[1], bits[2])
-    and_02 = expr.bit_and(bits[0], bits[2])
-    return expr.bit_or(expr.bit_or(and_01, and_12), and_02)
 
 
 # --- Bit-flip Error Correction Helpers ---
@@ -178,13 +142,13 @@ def _shor_encode_block(
     Encodes a single logical qubit into a 9-qubit Shor code block.
 
     The encoding follows a nested structure:
-        1. Outer layer: Optional CNOT chain (0->3->6) for non-|0> states, followed by H on leaders.
+        1. Outer layer: Optional CNOT fan-out (0->3, 0->6) for non-|0> states, followed by H on leaders.
         2. Inner layer: 3-qubit bit-flip repetition code for each sub-block.
 
     Args:
         circuit (QuantumCircuit): The quantum circuit to append the encoding gates to.
         qubits (list | QuantumRegister): The 9 physical qubits forming the logical block.
-        entangle_outer (bool): If True, applies CX(0,3) and CX(3,6) before Hadamards
+        entangle_outer (bool): If True, applies CX(0,3) and CX(0,6) before Hadamards
                                (required for arbitrary or |+> states, unnecessary for |0>).
 
     Returns:
@@ -192,13 +156,12 @@ def _shor_encode_block(
     """
     # Phase-flip encoding (outer layer)
     if entangle_outer:
-        circuit.cx(qubits[0], qubits[3])
-        circuit.cx(qubits[3], qubits[6])
+        circuit.cx(qubits[0], [qubits[3], qubits[6]])
     circuit.h(qubits[0:7:3])
 
     # Bit-flip encoding (inner layer) for each sub-block
     for i in [0, 3, 6]:
-        circuit.cx(qubits[i], qubits[i+1:i+3])
+        circuit.cx(qubits[i], qubits[i + 1:i + 3])
 
 
 def _shor_decode_block(circuit: QuantumCircuit, qubits: list | QuantumRegister) -> None:
@@ -217,12 +180,11 @@ def _shor_decode_block(circuit: QuantumCircuit, qubits: list | QuantumRegister) 
     """
     # Inverse of bit-flip encoding (inner layer)
     for i in [0, 3, 6]:
-        circuit.cx(qubits[i], qubits[i+1:i+3][::-1])
+        circuit.cx(qubits[i], qubits[i + 1:i + 3][::-1])
 
     # Inverse of phase-flip encoding (outer layer)
     circuit.h(qubits[0:7:3])
-    circuit.cx(qubits[3], qubits[6])
-    circuit.cx(qubits[0], qubits[3])
+    circuit.cx(qubits[0], [qubits[6], qubits[3]])
 
 
 def _add_shor_z_syndrome_measurement(
@@ -310,16 +272,17 @@ def generate_ghz_repetition_bit() -> QuantumCircuit:
 
     circuit = QuantumCircuit(data, ancilla, syndrome_0, syndrome_1, syndrome_2, readout)
 
-    # Logical state preparation
+    # Logical state preparation (|+_L> on block 0)
     circuit.h(data[0])
-    circuit.cx(data[0], [data[1], data[2]])
+    circuit.cx(data[0], data[1])
+    circuit.cx(data[1], data[2])
     circuit.barrier()
 
     # Transversal CNOTs to entangle the remaining logical blocks
     circuit.cx(data[0:6], data[3:9])
     circuit.barrier()
 
-    # Sequential Syndrome Measurement & Active Error Correction
+    # Sequential syndrome measurement and active error correction
     _add_bit_flip_syndrome_measurement(circuit, data[0:3], ancilla, syndrome_0, reset_ancillas=True)
     _add_bit_flip_correction(circuit, data[0:3], syndrome_0)
 
@@ -341,7 +304,7 @@ def generate_ghz_repetition_bit() -> QuantumCircuit:
 def generate_teleportation_repetition_bit() -> QuantumCircuit:
     """
     Generates a parameterized logical teleportation circuit using a distance-3 bit-flip code.
-    Alice teleports an arbitrary state to Bob.
+    Alice teleports an arbitrary state to Bob using three independent Bell pairs.
     Bob's readout is decoded to 1 logical bit.
 
     Returns:
@@ -357,24 +320,24 @@ def generate_teleportation_repetition_bit() -> QuantumCircuit:
 
     syndrome_bob = ClassicalRegister(2, name='syndrome_bob')
 
-    # Alice must output 3 bits per block for transversal classical feedback
+    # Alice outputs 3 bits per block for transversal classical feedback
     readout_alice_state = ClassicalRegister(3, name='readout_alice_state')  # logQ0
     readout_alice_bell = ClassicalRegister(3, name='readout_alice_bell')    # logQ1
-    # Bob only outputs 1 decoded logical bit
+    # Bob outputs 1 decoded logical bit
     readout_bob = ClassicalRegister(1, name='readout_bob_logical')          # logQ2
 
-    circuit = QuantumCircuit(data, ancilla, syndrome_bob, readout_alice_state, readout_alice_bell, readout_bob)
+    circuit = QuantumCircuit(
+        data, ancilla, syndrome_bob, readout_alice_state, readout_alice_bell, readout_bob
+    )
 
     # Alice's state preparation (logQ0)
     circuit.u(theta, phi, lam, data[0])
     circuit.cx(data[0], data[1:3])
 
-    # Logical Bell pair (Alice's logQ1 & Bob's logQ2)
-    circuit.h(data[3])
-    circuit.cx(data[3], [data[4], data[5]])
-    circuit.barrier()
-
+    # Three independent Bell pairs (Alice's logQ1 & Bob's logQ2)
+    circuit.h(data[3:6])
     circuit.cx(data[3:6], data[6:9])
+    circuit.barrier()
 
     # Bell measurement (Alice measures her two blocks)
     circuit.cx(data[0:3], data[3:6])
@@ -384,19 +347,18 @@ def generate_teleportation_repetition_bit() -> QuantumCircuit:
     circuit.measure(data[0:3], readout_alice_state)
     circuit.measure(data[3:6], readout_alice_bell)
 
-    # Classical feedback (teleportation corrections)
-    majority = _build_majority_expression(readout_alice_bell[:])
-    parity = _build_parity_expression(readout_alice_state[:])
-
-    for qubit in data[6:9]:
-        with circuit.if_test(majority):
-            circuit.x(qubit)
-    with circuit.if_test(parity):
-        circuit.z(data[6])
+    # Classical feedback (transversal teleportation corrections)
+    for i in range(3):
+        with circuit.if_test((readout_alice_bell[i], 1)):
+            circuit.x(data[6 + i])
+        with circuit.if_test((readout_alice_state[i], 1)):
+            circuit.z(data[6 + i])
     circuit.barrier()
 
     # QEC on Bob
-    _add_bit_flip_syndrome_measurement(circuit, data[6:9], ancilla, syndrome_bob, reset_ancillas=False)
+    _add_bit_flip_syndrome_measurement(
+        circuit, data[6:9], ancilla, syndrome_bob, reset_ancillas=False
+    )
     _add_bit_flip_correction(circuit, data[6:9], syndrome_bob)
     circuit.barrier()
 
@@ -419,6 +381,7 @@ def generate_teleportation_repetition_bit() -> QuantumCircuit:
 def generate_ghz_repetition_phase() -> QuantumCircuit:
     """
     Generates a 3-logical-qubit GHZ state protected by a distance-3 phase-flip repetition code.
+    Utilizes ancilla reuse (only 2 ancillas total) with optimized mid-circuit resets.
 
     Returns:
         QuantumCircuit: The complete circuit including encoding, syndrome measurement,
@@ -434,9 +397,9 @@ def generate_ghz_repetition_phase() -> QuantumCircuit:
 
     circuit = QuantumCircuit(data, ancilla, syndrome_0, syndrome_1, syndrome_2, readout)
 
-    # Logical state preparation
+    # Logical state preparation (|+_L> on block 0, |0_L> on blocks 1 and 2)
     circuit.h(data[0])
-    circuit.cx(data[0], [data[1], data[2]])
+    circuit.cx(data[0], data[1:3])
     circuit.h(data)
     circuit.barrier()
 
@@ -467,7 +430,7 @@ def generate_ghz_repetition_phase() -> QuantumCircuit:
 def generate_teleportation_repetition_phase() -> QuantumCircuit:
     """
     Generates a parameterized logical teleportation circuit using a distance-3 phase-flip code.
-    Alice teleports an arbitrary state to Bob.
+    Alice teleports an arbitrary state to Bob using three independent Bell pairs.
     Bob's readout is decoded to 1 logical bit.
 
     Returns:
@@ -480,48 +443,49 @@ def generate_teleportation_repetition_phase() -> QuantumCircuit:
 
     data = QuantumRegister(9, name='data')
     ancilla = QuantumRegister(2, name='ancilla')
+
     syndrome_bob = ClassicalRegister(2, name='syndrome_bob')
 
+    # Alice outputs 3 bits per block for transversal classical feedback
     readout_alice_state = ClassicalRegister(3, name='readout_alice_state')  # logQ0
     readout_alice_bell = ClassicalRegister(3, name='readout_alice_bell')    # logQ1
+    # Bob outputs 1 decoded logical bit
     readout_bob = ClassicalRegister(1, name='readout_bob_logical')          # logQ2
 
-    circuit = QuantumCircuit(data, ancilla, syndrome_bob, readout_alice_state, readout_alice_bell, readout_bob)
+    circuit = QuantumCircuit(
+        data, ancilla, syndrome_bob, readout_alice_state, readout_alice_bell, readout_bob
+    )
 
-    # Alice's state preparation (logQ0)
+    # Alice's state preparation (logQ0) in phase-flip basis
     circuit.u(theta, phi, lam, data[0])
     circuit.cx(data[0], data[1:3])
+    circuit.h(data[0:3])
 
-    # Logical Bell pair (Alice's logQ1 & Bob's logQ2)
-    circuit.h(data[3])
-    circuit.cx(data[3], [data[4], data[5]])
-    circuit.h(data)
+    # Three independent Bell pairs (Alice's logQ1 & Bob's logQ2)
+    circuit.h(data[3:6])
+    circuit.cx(data[3:6], data[6:9])
     circuit.barrier()
 
-    # Entangle the shared Bell pair in X-basis
-    circuit.cx(data[6:9], data[3:6])
-
     # Bell measurement (Alice measures her two blocks in X-basis)
-    circuit.cx(data[3:6], data[0:3])
-    circuit.h(data[3:6])
+    circuit.cx(data[0:3], data[3:6])
+    circuit.h(data[0:3])
     circuit.barrier()
 
     circuit.measure(data[0:3], readout_alice_state)
     circuit.measure(data[3:6], readout_alice_bell)
 
-    # Classical feedback (teleportation corrections)
-    majority = _build_majority_expression(readout_alice_bell[:])
-    parity = _build_parity_expression(readout_alice_state[:])
-
-    for qubit in data[6:9]:
-        with circuit.if_test(majority):
-            circuit.z(qubit)
-    with circuit.if_test(parity):
-        circuit.x(data[6])
+    # Classical feedback (transversal teleportation corrections)
+    for i in range(3):
+        with circuit.if_test((readout_alice_bell[i], 1)):
+            circuit.x(data[6 + i])
+        with circuit.if_test((readout_alice_state[i], 1)):
+            circuit.z(data[6 + i])
     circuit.barrier()
 
     # QEC on Bob
-    _add_phase_flip_syndrome_measurement(circuit, data[6:9], ancilla, syndrome_bob, reset_ancillas=False)
+    _add_phase_flip_syndrome_measurement(
+        circuit, data[6:9], ancilla, syndrome_bob, reset_ancillas=False
+    )
     _add_phase_flip_correction(circuit, data[6:9], syndrome_bob)
     circuit.barrier()
 
@@ -530,7 +494,10 @@ def generate_teleportation_repetition_phase() -> QuantumCircuit:
     circuit.cx(data[6], [data[8], data[7]])
 
     # Validation and final readout
+    # Invert the original random state to check if teleportation worked (should yield 0)
     circuit.u(theta, phi, lam, data[6]).inverse()
+
+    # Measure only data[6] into the 1-bit register
     circuit.measure(data[6], readout_bob)
 
     circuit.name = 'teleportation_repetition_phase'
@@ -572,7 +539,7 @@ def generate_ghz_shor() -> QuantumCircuit:
     )
     circuit = QuantumCircuit(*registers)
 
-    # Logical state preparation (|0_L> -> |+_L> on block 0, |0_L> on blocks 1 and 2)
+    # Logical state preparation (|+_L> on block 0, |0_L> on blocks 1 and 2)
     circuit.h(data[0])
     _shor_encode_block(circuit, data[0:9], entangle_outer=True)
     _shor_encode_block(circuit, data[9:18], entangle_outer=False)
@@ -583,7 +550,7 @@ def generate_ghz_shor() -> QuantumCircuit:
     circuit.cx(data[9:27], data[0:18])
     circuit.barrier()
 
-    # QEC operations
+    # Sequential syndrome measurement and active error correction
     # Block 0
     _add_shor_z_syndrome_measurement(circuit, data[0:9], ancilla, syndrome_z_0, reset_ancillas=True)
     _add_bit_flip_correction(circuit, data[0:3], syndrome_z_0[0])
@@ -626,11 +593,12 @@ def generate_ghz_shor() -> QuantumCircuit:
 def generate_teleportation_shor() -> QuantumCircuit:
     """
     Generates a parameterized logical teleportation circuit using a 9-qubit Shor code.
-    Alice teleports an arbitrary state to Bob.
+    Alice teleports an arbitrary state to Bob using nine independent Bell pairs.
     Bob's readout is decoded to 1 logical bit.
 
     Returns:
-        QuantumCircuit: The complete teleportation circuit.
+        QuantumCircuit: The complete teleportation circuit including encoding,
+                        Bell measurement, classical feedback, and final validation readout.
     """
     theta = Parameter('theta')
     phi = Parameter('phi')
@@ -642,8 +610,10 @@ def generate_teleportation_shor() -> QuantumCircuit:
     syndrome_z_bob = [ClassicalRegister(2, name=f'syndrome_z_bob_{i}') for i in range(3)]
     syndrome_x_bob = ClassicalRegister(2, name='syndrome_x_bob')
 
+    # Alice outputs 9 bits per block for transversal classical feedback
     readout_alice_state = ClassicalRegister(9, name='readout_alice_state')  # logQ0
     readout_alice_bell = ClassicalRegister(9, name='readout_alice_bell')    # logQ1
+    # Bob outputs 1 decoded logical bit
     readout_bob = ClassicalRegister(1, name='readout_bob_logical')          # logQ2
 
     registers = (
@@ -653,40 +623,29 @@ def generate_teleportation_shor() -> QuantumCircuit:
     )
     circuit = QuantumCircuit(*registers)
 
-    # Alice's state preparation (logQ0) and Bell pair initialization (logQ1)
+    # Alice's state preparation (logQ0)
     circuit.u(theta, phi, lam, data[0])
-    circuit.h(data[9])
-
     _shor_encode_block(circuit, data[0:9], entangle_outer=True)
-    _shor_encode_block(circuit, data[9:18], entangle_outer=True)
-    _shor_encode_block(circuit, data[18:27], entangle_outer=False)
+
+    # Nine independent physical Bell pairs (Alice's logQ1 & Bob's logQ2)
+    circuit.h(data[9:18])
+    circuit.cx(data[9:18], data[18:27])
     circuit.barrier()
 
-    # Logical Bell pair (Alice's logQ1 & Bob's logQ2)
-    circuit.cx(data[18:27], data[9:18])
-
     # Bell measurement (Alice measures her two blocks)
-    circuit.cx(data[9:18], data[0:9])
-    circuit.h(data[9:18])
+    circuit.cx(data[0:9], data[9:18])
+    circuit.h(data[0:9])
     circuit.barrier()
 
     circuit.measure(data[0:9], readout_alice_state)
     circuit.measure(data[9:18], readout_alice_bell)
 
-    # Classical feedback (teleportation corrections)
-    # Classical feedback (teleportation corrections)
-    parity_0 = _build_parity_expression(readout_alice_bell[0:3])
-    parity_1 = _build_parity_expression(readout_alice_bell[3:6])
-    parity_2 = _build_parity_expression(readout_alice_bell[6:9])
-    majority = _build_majority_expression([parity_0, parity_1, parity_2])
-    parity = _build_parity_expression(readout_alice_state[:])
-
-    for qubit in [data[18], data[21], data[24]]:  # Logical X (one Z per sub-block)
-        with circuit.if_test(majority):
-            circuit.z(qubit)
-    for qubit in data[18:21]:  # Logical Z (X^3 on one sub-block)
-        with circuit.if_test(parity):
-            circuit.x(qubit)
+    # Classical feedback (transversal teleportation corrections)
+    for i in range(9):
+        with circuit.if_test((readout_alice_bell[i], 1)):
+            circuit.x(data[18 + i])
+        with circuit.if_test((readout_alice_state[i], 1)):
+            circuit.z(data[18 + i])
     circuit.barrier()
 
     # QEC on Bob
@@ -703,7 +662,10 @@ def generate_teleportation_shor() -> QuantumCircuit:
     _shor_decode_block(circuit, data[18:27])
 
     # Validation and final readout
+    # Invert the original random state to check if teleportation worked (should yield 0)
     circuit.u(theta, phi, lam, data[18]).inverse()
+
+    # Measure only data[18] into the 1-bit register
     circuit.measure(data[18], readout_bob)
 
     circuit.name = 'teleportation_shor'

@@ -10,8 +10,11 @@ Example usage:
     python merge_results.py \
         --target-prefix ibm_boston \
         --batch-prefix batch_ibm_teleport_shor_example_part_ \
-        --output-name ibm_teleport_shor_example
+        --output-name ibm_teleport_shor_example \
+        --output-dir data/experiments/shots_1024/ibm
 """
+
+from __future__ import annotations
 
 import argparse
 import json
@@ -22,15 +25,21 @@ from main import compute_fidelities
 
 
 # --- Results Aggregation ---
-def merge_json_results(target_prefix: str, batch_prefix: str, output_name: str) -> None:
+def merge_json_results(
+    target_prefix: str,
+    batch_prefix: str,
+    output_name: str,
+    output_dir: str | None = None
+) -> None:
     """
     Finds, aggregates, and saves quantum simulation results from intermediate batch files.
-    The experiment directory is derived from the target_prefix.
+    Uses output_dir when provided, otherwise derives the directory from target_prefix.
 
     Args:
-        target_prefix (str): The root name of data files (used to derive provider subfolder).
-        output_name (str): The desired filename (without extension) for the aggregated JSON.
+        target_prefix (str): The root name of data files (used to derive default provider subfolder).
         batch_prefix (str): Filename prefix used to filter intermediate worker files.
+        output_name (str): The desired filename (without extension) for the aggregated JSON.
+        output_dir (str | None, optional): Target directory containing partial batch files and final output.
 
     Returns:
         None: Writes aggregated data directly to disk.
@@ -38,9 +47,8 @@ def merge_json_results(target_prefix: str, batch_prefix: str, output_name: str) 
     Raises:
         FileNotFoundError: If the target directory or intermediate batch files are not found.
     """
-    # Derive provider folder logic (matches main.py)
     provider_folder = target_prefix.split('_')[0]
-    directory = os.path.join('data', 'experiments', provider_folder)
+    directory = output_dir if output_dir is not None else os.path.join('data', 'experiments', provider_folder)
 
     if not os.path.exists(directory):
         raise FileNotFoundError(f"Directory '{directory}' does not exist. Cannot merge results.")
@@ -61,7 +69,7 @@ def merge_json_results(target_prefix: str, batch_prefix: str, output_name: str) 
     if not files:
         raise FileNotFoundError(f"No partial result files found with prefix '{batch_prefix}' in '{directory}'.")
 
-    print(f"Discovered {len(files)} partial result files in '{provider_folder}'. Merging...")
+    print(f"Discovered {len(files)} partial result files in '{directory}'. Merging...")
 
     # Load static metadata template from the first worker file
     with open(os.path.join(directory, files[0]), 'r') as f:
@@ -107,7 +115,7 @@ def merge_json_results(target_prefix: str, batch_prefix: str, output_name: str) 
         'total_shots': total_shots,
         'threads_per_job': threads_per_job,
         'total_threads': parallel_jobs * threads_per_job,
-        'base_seed': 42 if used_seed else None
+        'base_seed': base_metadata['seed'] if used_seed else None
     }
 
     # Clean up redundant worker-level fields
@@ -147,14 +155,16 @@ def merge_json_results(target_prefix: str, batch_prefix: str, output_name: str) 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description="Merge partial JSON results from batch simulation.")
 
-    parser.add_argument('--target-prefix', type=str, required=True, help="Target prefix to derive provider folder (e.g., ibm_boston).")
+    parser.add_argument('--target-prefix', type=str, required=True, help="Target prefix to derive default provider folder (e.g., ibm_boston).")
     parser.add_argument('--batch-prefix', type=str, required=True, help="Prefix identifying intermediate batch files.")
     parser.add_argument('--output-name', type=str, required=True, help="Name of the final merged JSON file (without .json).")
+    parser.add_argument('--output-dir', type=str, default=None, help="Directory containing batch files and target output (defaults to data/experiments/<provider>).")
 
     args = parser.parse_args()
 
     merge_json_results(
         target_prefix=args.target_prefix,
         batch_prefix=args.batch_prefix,
-        output_name=args.output_name
+        output_name=args.output_name,
+        output_dir=args.output_dir
     )

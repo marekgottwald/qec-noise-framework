@@ -2,25 +2,25 @@
 STOCHASTIC TRANSPILATION VARIANCE SUMMARY (SHOR [[9, 1, 3]] GHZ)
 ================================================================================
 
-Backend: IBM (Boston) — Valid 0-ancilla routings: 601/2000 (30.1%)
+Backend: IBM (Boston) — Valid 0-ancilla routings: 511/2000 (25.6%)
 ----------------------------------------------------------------------
-  * 1Q Gates     | Median = 1828.0  | IQR = 75.0    | Range = [1563, 1989]
-  * 2Q Gates     | Median = 674.0   | IQR = 39.0    | Range = [551, 746]
-  * Depth        | Median = 761.0   | IQR = 54.0    | Range = [638, 932]
-  * Error Score  | Median = 0.72286 | IQR = 0.01897 | Range = [0.65463, 0.77719]
+  * 1Q Gates     | Median = 1825.0  | IQR = 77.5    | Range = [1622, 2006]
+  * 2Q Gates     | Median = 674.0   | IQR = 39.0    | Range = [569, 755]
+  * Depth        | Median = 764.0   | IQR = 61.5    | Range = [658, 889]
+  * Error Score  | Median = 0.72458 | IQR = 0.02012 | Range = [0.67187, 0.96225]
 
-Backend: IQM (Emerald) — Valid 0-ancilla routings: 543/2000 (27.1%)
+Backend: IQM (Emerald) — Valid 0-ancilla routings: 560/2000 (28.0%)
 ----------------------------------------------------------------------
-  * 1Q Gates     | Median = 1126.0  | IQR = 42.5    | Range = [1007, 1204]
-  * 2Q Gates     | Median = 422.0   | IQR = 21.0    | Range = [365, 464]
-  * Depth        | Median = 522.0   | IQR = 38.5    | Range = [440, 606]
-  * Error Score  | Median = 0.99989 | IQR = 0.00016 | Range = [0.99851, 1.00000]
+  * 1Q Gates     | Median = 1128.0  | IQR = 42.0    | Range = [1023, 1216]
+  * 2Q Gates     | Median = 425.0   | IQR = 21.0    | Range = [371, 467]
+  * Depth        | Median = 520.0   | IQR = 37.0    | Range = [431, 618]
+  * Error Score  | Median = 0.99990 | IQR = 0.00015 | Range = [0.99859, 1.00000]
 
 Backend: IonQ (Forte Enterprise 1) — Deterministic All-to-All Baseline
 ----------------------------------------------------------------------
   * 1Q Gates     | Value  = 1503
   * 2Q Gates     | Value  = 110
-  * Depth        | Value  = 418
+  * Depth        | Value  = 415
   * Error Score  | Value  = 0.61318
   * Ancillas     | Value  = 0
 

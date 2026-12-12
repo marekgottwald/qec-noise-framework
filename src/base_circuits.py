@@ -26,7 +26,8 @@ def generate_ghz() -> QuantumCircuit:
     
     # State preparation
     circuit.h(data[0])
-    circuit.cx(data[0], [data[1], data[2]])
+    circuit.cx(data[0], data[1])
+    circuit.cx(data[1], data[2])
     
     # Final readout
     circuit.measure(data, readout)

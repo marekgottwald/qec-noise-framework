@@ -1,7 +1,8 @@
 #!/bin/bash
 
 # Experiment Runner for Quantum Noise Simulations.
-# Manages multi-process parallel execution of main.py and aggregates results.
+# Manages multi-process parallel execution of main.py and aggregates results
+# into a shot-partitioned output directory.
 
 # Example usage:
 #   # Run with MPS (exact, no bond truncation):
@@ -25,19 +26,6 @@ THERMAL_FACTOR=${7:-1.0}
 FEEDBACK_LATENCY=${8:-0.0}
 
 
-# --- Cleanup & Setup ---
-PROVIDER_FOLDER="${TARGET_PREFIX%%_*}"
-DIRECTORY="data/experiments/$PROVIDER_FOLDER"
-mkdir -p "$DIRECTORY"
-
-# Unique batch tag to prevent collisions between concurrent experiment runs
-BATCH_PREFIX="batch_${OUTPUT_NAME}_part_"
-
-echo -e "\nChecking for residual batch files..."
-echo
-rm -f "$DIRECTORY/${BATCH_PREFIX}"*_results.json
-
-
 # --- HPC Configuration Setup (Execution Parameters) ---
 # Optional runtime overrides: BOND_DIM_OVERRIDE=64 SHOTS_OVERRIDE=5008 JOBS_OVERRIDE=8 THREADS_OVERRIDE=16 ./run_experiment.sh ...
 # Default HPC strategy: 16 parallel jobs x 8 threads = 128 cores
@@ -49,8 +37,21 @@ THREADS_PER_JOB=${THREADS_OVERRIDE:-8}
 BASE_SEED=42
 
 SHOTS_PER_JOB=$(( TOTAL_SHOTS / PARALLEL_JOBS ))
-REAL_TOTAL_SHOTS=$((PARALLEL_JOBS * SHOTS_PER_JOB))
-TOTAL_THREADS=$((PARALLEL_JOBS * THREADS_PER_JOB))
+REAL_TOTAL_SHOTS=$(( PARALLEL_JOBS * SHOTS_PER_JOB ))
+TOTAL_THREADS=$(( PARALLEL_JOBS * THREADS_PER_JOB ))
+
+
+# --- Cleanup & Setup ---
+PROVIDER_FOLDER="${TARGET_PREFIX%%_*}"
+DIRECTORY="data/experiments/shots_${REAL_TOTAL_SHOTS}/${PROVIDER_FOLDER}"
+mkdir -p "$DIRECTORY"
+
+# Unique batch tag to prevent collisions between concurrent experiment runs
+BATCH_PREFIX="batch_${OUTPUT_NAME}_part_"
+
+echo -e "\nChecking for residual batch files..."
+echo
+rm -f "$DIRECTORY/${BATCH_PREFIX}"*_results.json
 
 # MPS Max Bond Dimension CLI parameter
 BOND_FLAG=()
@@ -61,7 +62,7 @@ fi
 echo "=========================================================="
 echo " Starting Parallel Quantum Simulation"
 echo "=========================================================="
-echo "Output file:       $OUTPUT_NAME.json"
+echo "Output path:       $DIRECTORY/$OUTPUT_NAME.json"
 echo "Circuit name:      $CIRCUIT_NAME"
 echo "Target prefix:     $TARGET_PREFIX"
 echo "Noise factors:"
@@ -99,7 +100,7 @@ echo "Dispatching $PARALLEL_JOBS parallel jobs with 'nice -n 15'..."
 
 for (( i=1; i<=PARALLEL_JOBS; i++ ))
 do
-    JOB_SEED=$((BASE_SEED + i))
+    JOB_SEED=$((BASE_SEED + i - 1))
 
     nice -n 15 python main.py \
         --target-prefix "$TARGET_PREFIX" \
@@ -113,6 +114,7 @@ do
         --shots "$SHOTS_PER_JOB" \
         --threads "$THREADS_PER_JOB" \
         --seed "$JOB_SEED" \
+        --output-dir "$DIRECTORY" \
         --name "${BATCH_PREFIX}$i" &
     WORKER_PIDS+=($!)
 done
@@ -136,7 +138,8 @@ echo
 python merge_results.py \
     --target-prefix "$TARGET_PREFIX" \
     --batch-prefix "$BATCH_PREFIX" \
-    --output-name "$OUTPUT_NAME"
+    --output-name "$OUTPUT_NAME" \
+    --output-dir "$DIRECTORY"
 
 # Clean up intermediate batch files after successful merge
 echo
