@@ -1,0 +1,46 @@
+{
+    "metadata": {
+        "circuit_name": "teleportation",
+        "start_time": "2026-12-14T11:25:22+00:00",
+        "end_time": "2026-12-14T11:25:25+00:00",
+        "execution_time": 3.2392747001722455,
+        "provider": "ibm",
+        "backend_name": "ibm_boston",
+        "basis_gates": [
+            "cz",
+            "id",
+            "rz",
+            "sx",
+            "x"
+        ],
+        "noise_factors": {
+            "gate_1q": 0.0,
+            "gate_2q": 0.0,
+            "readout": 0.0,
+            "thermal": 0.6
+        },
+        "feedback_latency": 0.0,
+        "hpc_strategy": {
+            "method": "matrix_product_state",
+            "max_bond_dimension": null,
+            "parallel_jobs": 16,
+            "shots_per_job": 313,
+            "total_shots": 5008,
+            "threads_per_job": 8,
+            "total_threads": 128,
+            "base_seed": 51
+        }
+    },
+    "counts": {
+        "0 0 0": 1227,
+        "0 0 1": 1208,
+        "0 1 1": 1185,
+        "0 1 0": 1167,
+        "1 1 1": 61,
+        "1 1 0": 56,
+        "1 0 1": 53,
+        "1 0 0": 51
+    },
+    "fidelity": 0.955870607028754,
+    "fidelity_majority": null
+}

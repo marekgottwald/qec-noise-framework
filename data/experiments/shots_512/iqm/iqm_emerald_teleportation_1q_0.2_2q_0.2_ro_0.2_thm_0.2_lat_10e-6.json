@@ -1,0 +1,44 @@
+{
+    "metadata": {
+        "circuit_name": "teleportation",
+        "start_time": "2026-12-14T01:04:03+00:00",
+        "end_time": "2026-12-14T01:04:04+00:00",
+        "execution_time": 0.5428577112033963,
+        "provider": "iqm",
+        "backend_name": "emerald",
+        "basis_gates": [
+            "id",
+            "r",
+            "cz"
+        ],
+        "noise_factors": {
+            "gate_1q": 0.2,
+            "gate_2q": 0.2,
+            "readout": 0.2,
+            "thermal": 0.2
+        },
+        "feedback_latency": 1e-05,
+        "hpc_strategy": {
+            "method": "matrix_product_state",
+            "max_bond_dimension": null,
+            "parallel_jobs": 16,
+            "shots_per_job": 32,
+            "total_shots": 512,
+            "threads_per_job": 8,
+            "total_threads": 128,
+            "base_seed": 51
+        }
+    },
+    "counts": {
+        "0 0 0": 141,
+        "0 0 1": 110,
+        "0 1 0": 101,
+        "0 1 1": 71,
+        "1 0 0": 41,
+        "1 0 1": 30,
+        "1 1 0": 11,
+        "1 1 1": 7
+    },
+    "fidelity": 0.826171875,
+    "fidelity_majority": null
+}

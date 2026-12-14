@@ -1,0 +1,44 @@
+{
+    "metadata": {
+        "circuit_name": "teleportation",
+        "start_time": "2026-12-14T14:32:22+00:00",
+        "end_time": "2026-12-14T14:32:26+00:00",
+        "execution_time": 3.996412942185998,
+        "provider": "ionq",
+        "backend_name": "qpu.forte-enterprise-1",
+        "basis_gates": [
+            "gpi",
+            "gpi2",
+            "zz"
+        ],
+        "noise_factors": {
+            "gate_1q": 0.3,
+            "gate_2q": 0.3,
+            "readout": 0.3,
+            "thermal": 0.3
+        },
+        "feedback_latency": 1e-05,
+        "hpc_strategy": {
+            "method": "matrix_product_state",
+            "max_bond_dimension": null,
+            "parallel_jobs": 16,
+            "shots_per_job": 313,
+            "total_shots": 5008,
+            "threads_per_job": 8,
+            "total_threads": 128,
+            "base_seed": 51
+        }
+    },
+    "counts": {
+        "0 0 1": 1275,
+        "0 0 0": 1245,
+        "0 1 0": 1240,
+        "0 1 1": 1220,
+        "1 1 1": 9,
+        "1 0 0": 7,
+        "1 0 1": 7,
+        "1 1 0": 5
+    },
+    "fidelity": 0.994408945686901,
+    "fidelity_majority": null
+}

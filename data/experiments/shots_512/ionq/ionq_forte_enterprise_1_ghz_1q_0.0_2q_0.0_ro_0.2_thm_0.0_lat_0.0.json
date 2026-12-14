@@ -1,0 +1,38 @@
+{
+    "metadata": {
+        "circuit_name": "ghz",
+        "start_time": "2026-12-12T22:28:36+00:00",
+        "end_time": "2026-12-12T22:28:36+00:00",
+        "execution_time": 0.005394631996750832,
+        "provider": "ionq",
+        "backend_name": "qpu.forte-enterprise-1",
+        "basis_gates": [
+            "gpi",
+            "gpi2",
+            "zz"
+        ],
+        "noise_factors": {
+            "gate_1q": 0.0,
+            "gate_2q": 0.0,
+            "readout": 0.2,
+            "thermal": 0.0
+        },
+        "feedback_latency": 0.0,
+        "hpc_strategy": {
+            "method": "matrix_product_state",
+            "max_bond_dimension": null,
+            "parallel_jobs": 16,
+            "shots_per_job": 32,
+            "total_shots": 512,
+            "threads_per_job": 8,
+            "total_threads": 128,
+            "base_seed": null
+        }
+    },
+    "counts": {
+        "111": 263,
+        "000": 249
+    },
+    "fidelity": 1.0,
+    "fidelity_majority": null
+}
