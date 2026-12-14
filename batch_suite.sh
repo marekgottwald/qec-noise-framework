@@ -14,7 +14,7 @@ trap "echo -e '\nExecution aborted by user.'; exit 1" SIGINT SIGTERM
 
 # --- Configuration (User-Defined Experiment Matrix) ---
 # Active sweep scenarios executed sequentially:
-#   '1q', '2q', 'ro', 'thm', '1q_2q', '1q_2q_ro', '1q_2q_ro_thm',
+#   '1q', '2q', 'ro', 'thm', "thm_fixed_lat_10e-6", '1q_2q', '1q_2q_ro', '1q_2q_ro_thm',
 #   '1q_2q_ro_thm_fixed_lat_10e-6', 'ro_fixed_1q_2q_0.5', '2q_fixed_1q_ro_0.5'
 SWEEP_PARAMS=(
     "1q_2q_ro"
@@ -24,6 +24,8 @@ SWEEP_PARAMS=(
     "1q_2q"
     "ro_fixed_1q_2q_0.5"
     "2q_fixed_1q_ro_0.5"
+    "thm"
+    "thm_fixed_lat_10e-6"
     "1q_2q_ro_thm"
     "1q_2q_ro_thm_fixed_lat_10e-6"
 )
@@ -64,7 +66,7 @@ CIRCUIT_NAMES=(
 )
 
 # Scaling factors
-NOISE_FACTORS=("0.0" "0.2" "0.4" "0.6" "0.8" "1.0")
+NOISE_FACTORS=("0.0" "0.1" "0.2" "0.3" "0.4" "0.5" "0.6" "0.7" "0.8" "0.9" "1.0")
 
 # Fixed baseline parameters (used when not overridden by SWEEP_PARAM)
 GATE_1Q_FACTOR="0.0"
@@ -75,7 +77,7 @@ FEEDBACK_LATENCY="0.0"
 MAX_BOND_DIMENSION=""
 
 # Optional environment overrides
-export SHOTS_OVERRIDE="512"     # Override total shots
+# export SHOTS_OVERRIDE="5008"     # Override total shots
 # export JOBS_OVERRIDE="8"         # Override CPU worker count (e.g. 8 jobs x 16 threads)
 # export THREADS_OVERRIDE="16"     # Override threads per worker
 
@@ -128,6 +130,10 @@ do
                         ;;
                     "thm")
                         CURRENT_THERMAL_FACTOR="$NOISE_FACTOR"
+                        ;;
+                    "thm_fixed_lat_10e-6")
+                        CURRENT_THERMAL_FACTOR="$NOISE_FACTOR"
+                        CURRENT_LATENCY="10e-6"
                         ;;
                     "1q_2q")
                         CURRENT_1Q_FACTOR="$NOISE_FACTOR"
@@ -182,6 +188,7 @@ do
                 # Skip simulation if the final merged result already exists
                 if [ -f "$DIRECTORY/${OUTPUT_NAME}.json" ]; then
                     echo "[$CURRENT_EXPERIMENT / $TOTAL_EXPERIMENTS] Skipping (already exists): ${OUTPUT_NAME}.json"
+                    echo
                     CURRENT_EXPERIMENT=$((CURRENT_EXPERIMENT + 1))
                     continue
                 fi

@@ -88,7 +88,7 @@ def merge_json_results(
             end_times.append(metadata['end_time'])
             execution_times.append(metadata['execution_time'])
 
-    print("Resolving execution times and experiment metadata...")
+    print("Resolving execution times and experiment metadata...\n")
 
     # Preserve parameters before mutating metadata
     method = base_metadata['method']
