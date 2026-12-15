@@ -1,0 +1,39 @@
+=================================================================================================================
+PSEUDO-THRESHOLD / BREAK-EVEN SUMMARY (GHZ, SHOTS_5008\1Q_2Q_RO_THM_FIXED_LAT_10E-6, MAJORITY)
+=================================================================================================================
+
+Backend: IBM (Boston)
+----------------------------------
+  --> No protocol exceeded baseline (all QEC codes strictly below baseline).
+
+Backend: IQM (Emerald)
+----------------------------------
+  --> No protocol exceeded baseline (all QEC codes strictly below baseline).
+
+Backend: IonQ (Forte Enterprise 1)
+----------------------------------
+  * Bit-Flip Repetition: BREAK-EVEN ACHIEVED at 10 point(s) (gain > 2-sigma):
+      lambda = 0.1     | F_logical = 0.99960 > F_baseline = 0.99581 (diff = +0.00379 > 2*sigma = 0.00191)
+      lambda = 0.2     | F_logical = 0.99860 > F_baseline = 0.99461 (diff = +0.00399 > 2*sigma = 0.00232)
+      lambda = 0.3     | F_logical = 0.99840 > F_baseline = 0.99201 (diff = +0.00639 > 2*sigma = 0.00276)
+      lambda = 0.4     | F_logical = 0.99700 > F_baseline = 0.98962 (diff = +0.00739 > 2*sigma = 0.00325)
+      lambda = 0.5     | F_logical = 0.99581 > F_baseline = 0.98662 (diff = +0.00919 > 2*sigma = 0.00373)
+      lambda = 0.6     | F_logical = 0.99401 > F_baseline = 0.98682 (diff = +0.00719 > 2*sigma = 0.00389)
+      lambda = 0.7     | F_logical = 0.99181 > F_baseline = 0.98502 (diff = +0.00679 > 2*sigma = 0.00427)
+      lambda = 0.8     | F_logical = 0.99261 > F_baseline = 0.97983 (diff = +0.01278 > 2*sigma = 0.00465)
+      lambda = 0.9     | F_logical = 0.99081 > F_baseline = 0.97644 (diff = +0.01438 > 2*sigma = 0.00506)
+      lambda = 1.0     | F_logical = 0.99002 > F_baseline = 0.97244 (diff = +0.01757 > 2*sigma = 0.00541)
+  * Phase-Flip Repetition: BREAK-EVEN ACHIEVED at 9 point(s) (gain > 2-sigma):
+      lambda = 0.1     | F_logical = 0.99960 > F_baseline = 0.99581 (diff = +0.00379 > 2*sigma = 0.00191)
+      lambda = 0.2     | F_logical = 0.99720 > F_baseline = 0.99461 (diff = +0.00260 > 2*sigma = 0.00255)
+      lambda = 0.3     | F_logical = 0.99681 > F_baseline = 0.99201 (diff = +0.00479 > 2*sigma = 0.00298)
+      lambda = 0.5     | F_logical = 0.99361 > F_baseline = 0.98662 (diff = +0.00699 > 2*sigma = 0.00395)
+      lambda = 0.6     | F_logical = 0.99321 > F_baseline = 0.98682 (diff = +0.00639 > 2*sigma = 0.00397)
+      lambda = 0.7     | F_logical = 0.99022 > F_baseline = 0.98502 (diff = +0.00519 > 2*sigma = 0.00442)
+      lambda = 0.8     | F_logical = 0.99241 > F_baseline = 0.97983 (diff = +0.01258 > 2*sigma = 0.00467)
+      lambda = 0.9     | F_logical = 0.99042 > F_baseline = 0.97644 (diff = +0.01398 > 2*sigma = 0.00509)
+      lambda = 1.0     | F_logical = 0.98722 > F_baseline = 0.97244 (diff = +0.01478 > 2*sigma = 0.00561)
+
+=================================================================================================================
+Conclusion: Logical advantage / pseudo-threshold identified at listed points.
+=================================================================================================================

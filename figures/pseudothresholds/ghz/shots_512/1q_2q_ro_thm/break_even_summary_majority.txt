@@ -1,0 +1,33 @@
+=================================================================================================================
+PSEUDO-THRESHOLD / BREAK-EVEN SUMMARY (GHZ, SHOTS_512\1Q_2Q_RO_THM, MAJORITY)
+=================================================================================================================
+
+Backend: IBM (Boston)
+----------------------------------
+  * Bit-Flip Repetition: Inconclusive fluctuation at 1 point(s) (within finite-sampling error, diff <= 2-sigma):
+      lambda = 0.6     | F_logical = 0.98242 ~ F_baseline = 0.97656 (diff = +0.00586 <= 2*sigma = 0.01771)
+  * Phase-Flip Repetition: Inconclusive fluctuation at 2 point(s) (within finite-sampling error, diff <= 2-sigma):
+      lambda = 0.6     | F_logical = 0.98438 ~ F_baseline = 0.97656 (diff = +0.00781 <= 2*sigma = 0.01729)
+      lambda = 0.8     | F_logical = 0.97656 ~ F_baseline = 0.96680 (diff = +0.00977 <= 2*sigma = 0.02073)
+  --> No statistically significant QEC advantage detected (all deviations <= 2-sigma).
+
+Backend: IQM (Emerald)
+----------------------------------
+  * Bit-Flip Repetition: Inconclusive fluctuation at 1 point(s) (within finite-sampling error, diff <= 2-sigma):
+      lambda = 0.2     | F_logical = 0.99023 ~ F_baseline = 0.98828 (diff = +0.00195 <= 2*sigma = 0.01289)
+  --> No statistically significant QEC advantage detected (all deviations <= 2-sigma).
+
+Backend: IonQ (Forte Enterprise 1)
+----------------------------------
+  * Bit-Flip Repetition: Inconclusive fluctuation at 2 point(s) (within finite-sampling error, diff <= 2-sigma):
+      lambda = 0.4     | F_logical = 1.00000 ~ F_baseline = 0.99609 (diff = +0.00391 <= 2*sigma = 0.00551)
+      lambda = 0.8     | F_logical = 0.99414 ~ F_baseline = 0.98633 (diff = +0.00781 <= 2*sigma = 0.01228)
+  * Phase-Flip Repetition: Inconclusive fluctuation at 3 point(s) (within finite-sampling error, diff <= 2-sigma):
+      lambda = 0.4     | F_logical = 0.99805 ~ F_baseline = 0.99609 (diff = +0.00195 <= 2*sigma = 0.00675)
+      lambda = 0.8     | F_logical = 0.99219 ~ F_baseline = 0.98633 (diff = +0.00586 <= 2*sigma = 0.01288)
+      lambda = 1.0     | F_logical = 0.99023 ~ F_baseline = 0.98633 (diff = +0.00391 <= 2*sigma = 0.01345)
+  --> No statistically significant QEC advantage detected (all deviations <= 2-sigma).
+
+=================================================================================================================
+Conclusion: No QEC advantage detected across any architecture in this sweep.
+=================================================================================================================

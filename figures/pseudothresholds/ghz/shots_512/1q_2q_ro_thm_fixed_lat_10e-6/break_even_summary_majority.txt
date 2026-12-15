@@ -1,0 +1,25 @@
+=================================================================================================================
+PSEUDO-THRESHOLD / BREAK-EVEN SUMMARY (GHZ, SHOTS_512\1Q_2Q_RO_THM_FIXED_LAT_10E-6, MAJORITY)
+=================================================================================================================
+
+Backend: IBM (Boston)
+----------------------------------
+  --> No protocol exceeded baseline (all QEC codes strictly below baseline).
+
+Backend: IQM (Emerald)
+----------------------------------
+  --> No protocol exceeded baseline (all QEC codes strictly below baseline).
+
+Backend: IonQ (Forte Enterprise 1)
+----------------------------------
+  * Bit-Flip Repetition: BREAK-EVEN ACHIEVED at 3 point(s) (gain > 2-sigma):
+      lambda = 0.4     | F_logical = 1.00000 > F_baseline = 0.98633 (diff = +0.01367 > 2*sigma = 0.01026)
+      lambda = 0.6     | F_logical = 0.99805 > F_baseline = 0.97852 (diff = +0.01953 > 2*sigma = 0.01340)
+      lambda = 0.8     | F_logical = 0.99023 > F_baseline = 0.97266 (diff = +0.01758 > 2*sigma = 0.01683)
+  * Phase-Flip Repetition: BREAK-EVEN ACHIEVED at 2 point(s) (gain > 2-sigma):
+      lambda = 0.6     | F_logical = 0.99609 > F_baseline = 0.97852 (diff = +0.01758 > 2*sigma = 0.01395)
+      lambda = 0.8     | F_logical = 0.99609 > F_baseline = 0.97266 (diff = +0.02344 > 2*sigma = 0.01543)
+
+=================================================================================================================
+Conclusion: Logical advantage / pseudo-threshold identified at listed points.
+=================================================================================================================

@@ -1,0 +1,19 @@
+=================================================================================================================
+PSEUDO-THRESHOLD / BREAK-EVEN SUMMARY (GHZ, SHOTS_512\1Q_2Q_RO_THM_FIXED_LAT_10E-6, STRICT)
+=================================================================================================================
+
+Backend: IBM (Boston)
+----------------------------------
+  --> No protocol exceeded baseline (all QEC codes strictly below baseline).
+
+Backend: IQM (Emerald)
+----------------------------------
+  --> No protocol exceeded baseline (all QEC codes strictly below baseline).
+
+Backend: IonQ (Forte Enterprise 1)
+----------------------------------
+  --> No protocol exceeded baseline (all QEC codes strictly below baseline).
+
+=================================================================================================================
+Conclusion: No QEC advantage detected across any architecture in this sweep.
+=================================================================================================================

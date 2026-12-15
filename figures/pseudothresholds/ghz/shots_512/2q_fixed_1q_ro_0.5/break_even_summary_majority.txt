@@ -1,0 +1,43 @@
+=================================================================================================================
+PSEUDO-THRESHOLD / BREAK-EVEN SUMMARY (GHZ, SHOTS_512\2Q_FIXED_1Q_RO_0.5, MAJORITY)
+=================================================================================================================
+
+Backend: IBM (Boston)
+----------------------------------
+  * Bit-Flip Repetition: BREAK-EVEN ACHIEVED at 3 point(s) (gain > 2-sigma):
+      lambda = 0.0     | F_logical = 1.00000 > F_baseline = 0.98047 (diff = +0.01953 > 2*sigma = 0.01223)
+      lambda = 0.6     | F_logical = 0.99805 > F_baseline = 0.98438 (diff = +0.01367 > 2*sigma = 0.01164)
+      lambda = 0.8     | F_logical = 1.00000 > F_baseline = 0.98047 (diff = +0.01953 > 2*sigma = 0.01223)
+  * Phase-Flip Repetition: BREAK-EVEN ACHIEVED at 3 point(s) (gain > 2-sigma):
+      lambda = 0.0     | F_logical = 1.00000 > F_baseline = 0.98047 (diff = +0.01953 > 2*sigma = 0.01223)
+      lambda = 0.8     | F_logical = 0.99805 > F_baseline = 0.98047 (diff = +0.01758 > 2*sigma = 0.01284)
+      lambda = 1.0     | F_logical = 0.99609 > F_baseline = 0.98242 (diff = +0.01367 > 2*sigma = 0.01286)
+  * Shor [[9, 1, 3]]: BREAK-EVEN ACHIEVED at 1 point(s) (gain > 2-sigma):
+      lambda = 0.0     | F_logical = 1.00000 > F_baseline = 0.98047 (diff = +0.01953 > 2*sigma = 0.01223)
+
+Backend: IQM (Emerald)
+----------------------------------
+  * Bit-Flip Repetition: BREAK-EVEN ACHIEVED at 2 point(s) (gain > 2-sigma):
+      lambda = 0.2     | F_logical = 1.00000 > F_baseline = 0.98828 (diff = +0.01172 > 2*sigma = 0.00951)
+      lambda = 0.4     | F_logical = 0.99609 > F_baseline = 0.97852 (diff = +0.01758 > 2*sigma = 0.01395)
+  * Phase-Flip Repetition: Inconclusive fluctuation at 5 point(s) (within finite-sampling error, diff <= 2-sigma):
+      lambda = 0.0     | F_logical = 0.99805 ~ F_baseline = 0.98828 (diff = +0.00977 <= 2*sigma = 0.01028)
+      lambda = 0.2     | F_logical = 0.99023 ~ F_baseline = 0.98828 (diff = +0.00195 <= 2*sigma = 0.01289)
+      lambda = 0.4     | F_logical = 0.98633 ~ F_baseline = 0.97852 (diff = +0.00781 <= 2*sigma = 0.01642)
+      lambda = 0.6     | F_logical = 0.98828 ~ F_baseline = 0.97852 (diff = +0.00977 <= 2*sigma = 0.01596)
+      lambda = 0.8     | F_logical = 0.99219 ~ F_baseline = 0.97852 (diff = +0.01367 <= 2*sigma = 0.01499)
+
+Backend: IonQ (Forte Enterprise 1)
+----------------------------------
+  * Bit-Flip Repetition: BREAK-EVEN ACHIEVED at 2 point(s) (gain > 2-sigma):
+      lambda = 0.0     | F_logical = 1.00000 > F_baseline = 0.98828 (diff = +0.01172 > 2*sigma = 0.00951)
+      lambda = 0.4     | F_logical = 1.00000 > F_baseline = 0.97656 (diff = +0.02344 > 2*sigma = 0.01337)
+  * Phase-Flip Repetition: BREAK-EVEN ACHIEVED at 1 point(s) (gain > 2-sigma):
+      lambda = 0.4     | F_logical = 1.00000 > F_baseline = 0.97656 (diff = +0.02344 > 2*sigma = 0.01337)
+  * Shor [[9, 1, 3]]: Inconclusive fluctuation at 2 point(s) (within finite-sampling error, diff <= 2-sigma):
+      lambda = 0.0     | F_logical = 0.99805 ~ F_baseline = 0.98828 (diff = +0.00977 <= 2*sigma = 0.01028)
+      lambda = 0.4     | F_logical = 0.98828 ~ F_baseline = 0.97656 (diff = +0.01172 <= 2*sigma = 0.01641)
+
+=================================================================================================================
+Conclusion: Logical advantage / pseudo-threshold identified at listed points.
+=================================================================================================================

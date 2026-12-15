@@ -1,0 +1,37 @@
+=================================================================================================================
+PSEUDO-THRESHOLD / BREAK-EVEN SUMMARY (GHZ, SHOTS_5008\1Q_2Q, MAJORITY)
+=================================================================================================================
+
+Backend: IBM (Boston)
+----------------------------------
+  * Bit-Flip Repetition: BREAK-EVEN ACHIEVED at 7 point(s) (gain > 2-sigma):
+      lambda = 0.3     | F_logical = 0.99880 > F_baseline = 0.99621 (diff = +0.00260 > 2*sigma = 0.00199)
+      lambda = 0.4     | F_logical = 0.99860 > F_baseline = 0.99601 (diff = +0.00260 > 2*sigma = 0.00207)
+      lambda = 0.5     | F_logical = 0.99800 > F_baseline = 0.99341 (diff = +0.00459 > 2*sigma = 0.00261)
+      lambda = 0.7     | F_logical = 0.99501 > F_baseline = 0.99121 (diff = +0.00379 > 2*sigma = 0.00331)
+      lambda = 0.8     | F_logical = 0.99581 > F_baseline = 0.99002 (diff = +0.00579 > 2*sigma = 0.00335)
+      lambda = 0.9     | F_logical = 0.99561 > F_baseline = 0.98942 (diff = +0.00619 > 2*sigma = 0.00344)
+      lambda = 1.0     | F_logical = 0.99461 > F_baseline = 0.99062 (diff = +0.00399 > 2*sigma = 0.00342)
+  * Phase-Flip Repetition: BREAK-EVEN ACHIEVED at 5 point(s) (gain > 2-sigma):
+      lambda = 0.3     | F_logical = 0.99900 > F_baseline = 0.99621 (diff = +0.00280 > 2*sigma = 0.00195)
+      lambda = 0.5     | F_logical = 0.99681 > F_baseline = 0.99341 (diff = +0.00339 > 2*sigma = 0.00279)
+      lambda = 0.7     | F_logical = 0.99561 > F_baseline = 0.99121 (diff = +0.00439 > 2*sigma = 0.00323)
+      lambda = 0.8     | F_logical = 0.99581 > F_baseline = 0.99002 (diff = +0.00579 > 2*sigma = 0.00335)
+      lambda = 0.9     | F_logical = 0.99421 > F_baseline = 0.98942 (diff = +0.00479 > 2*sigma = 0.00360)
+
+Backend: IQM (Emerald)
+----------------------------------
+  --> No protocol exceeded baseline (all QEC codes strictly below baseline).
+
+Backend: IonQ (Forte Enterprise 1)
+----------------------------------
+  * Bit-Flip Repetition: Inconclusive fluctuation at 2 point(s) (within finite-sampling error, diff <= 2-sigma):
+      lambda = 0.5     | F_logical = 0.99581 ~ F_baseline = 0.99541 (diff = +0.00040 <= 2*sigma = 0.00264)
+      lambda = 1.0     | F_logical = 0.99441 ~ F_baseline = 0.99201 (diff = +0.00240 <= 2*sigma = 0.00328)
+  * Phase-Flip Repetition: Inconclusive fluctuation at 1 point(s) (within finite-sampling error, diff <= 2-sigma):
+      lambda = 0.5     | F_logical = 0.99581 ~ F_baseline = 0.99541 (diff = +0.00040 <= 2*sigma = 0.00264)
+  --> No statistically significant QEC advantage detected (all deviations <= 2-sigma).
+
+=================================================================================================================
+Conclusion: Logical advantage / pseudo-threshold identified at listed points.
+=================================================================================================================

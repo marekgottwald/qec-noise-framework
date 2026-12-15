@@ -1,0 +1,34 @@
+=================================================================================================================
+PSEUDO-THRESHOLD / BREAK-EVEN SUMMARY (GHZ, SHOTS_512\1Q_2Q, MAJORITY)
+=================================================================================================================
+
+Backend: IBM (Boston)
+----------------------------------
+  * Bit-Flip Repetition: BREAK-EVEN ACHIEVED at 2 point(s) (gain > 2-sigma):
+      lambda = 0.4     | F_logical = 1.00000 > F_baseline = 0.99023 (diff = +0.00977 > 2*sigma = 0.00869)
+      lambda = 1.0     | F_logical = 1.00000 > F_baseline = 0.98828 (diff = +0.01172 > 2*sigma = 0.00951)
+  * Phase-Flip Repetition: BREAK-EVEN ACHIEVED at 2 point(s) (gain > 2-sigma):
+      lambda = 0.4     | F_logical = 1.00000 > F_baseline = 0.99023 (diff = +0.00977 > 2*sigma = 0.00869)
+      lambda = 0.8     | F_logical = 0.99805 > F_baseline = 0.98438 (diff = +0.01367 > 2*sigma = 0.01164)
+
+Backend: IQM (Emerald)
+----------------------------------
+  * Bit-Flip Repetition: Inconclusive fluctuation at 1 point(s) (within finite-sampling error, diff <= 2-sigma):
+      lambda = 0.6     | F_logical = 0.99609 ~ F_baseline = 0.99414 (diff = +0.00195 <= 2*sigma = 0.00871)
+  --> No statistically significant QEC advantage detected (all deviations <= 2-sigma).
+
+Backend: IonQ (Forte Enterprise 1)
+----------------------------------
+  * Bit-Flip Repetition: Inconclusive fluctuation at 4 point(s) (within finite-sampling error, diff <= 2-sigma):
+      lambda = 0.2     | F_logical = 1.00000 ~ F_baseline = 0.99609 (diff = +0.00391 <= 2*sigma = 0.00551)
+      lambda = 0.4     | F_logical = 1.00000 ~ F_baseline = 0.99609 (diff = +0.00391 <= 2*sigma = 0.00551)
+      lambda = 0.6     | F_logical = 0.99414 ~ F_baseline = 0.99219 (diff = +0.00195 <= 2*sigma = 0.01030)
+      lambda = 0.8     | F_logical = 0.99805 ~ F_baseline = 0.99414 (diff = +0.00391 <= 2*sigma = 0.00779)
+  * Phase-Flip Repetition: Inconclusive fluctuation at 2 point(s) (within finite-sampling error, diff <= 2-sigma):
+      lambda = 0.2     | F_logical = 1.00000 ~ F_baseline = 0.99609 (diff = +0.00391 <= 2*sigma = 0.00551)
+      lambda = 0.6     | F_logical = 0.99609 ~ F_baseline = 0.99219 (diff = +0.00391 <= 2*sigma = 0.00954)
+  --> No statistically significant QEC advantage detected (all deviations <= 2-sigma).
+
+=================================================================================================================
+Conclusion: Logical advantage / pseudo-threshold identified at listed points.
+=================================================================================================================

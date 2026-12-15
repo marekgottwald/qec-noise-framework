@@ -1,0 +1,26 @@
+=================================================================================================================
+PSEUDO-THRESHOLD / BREAK-EVEN SUMMARY (TELEPORTATION, SHOTS_512\1Q_2Q_RO_THM, STRICT)
+=================================================================================================================
+
+Backend: IBM (Boston)
+----------------------------------
+  * Bit-Flip Repetition: Inconclusive fluctuation at 2 point(s) (within finite-sampling error, diff <= 2-sigma):
+      lambda = 0.2     | F_logical = 0.98438 ~ F_baseline = 0.98242 (diff = +0.00195 <= 2*sigma = 0.01597)
+      lambda = 0.6     | F_logical = 0.97266 ~ F_baseline = 0.96289 (diff = +0.00977 <= 2*sigma = 0.02207)
+  * Phase-Flip Repetition: Inconclusive fluctuation at 3 point(s) (within finite-sampling error, diff <= 2-sigma):
+      lambda = 0.2     | F_logical = 0.99219 ~ F_baseline = 0.98242 (diff = +0.00977 <= 2*sigma = 0.01398)
+      lambda = 0.4     | F_logical = 0.97852 ~ F_baseline = 0.97266 (diff = +0.00586 <= 2*sigma = 0.01929)
+      lambda = 0.8     | F_logical = 0.95508 ~ F_baseline = 0.94336 (diff = +0.01172 <= 2*sigma = 0.02743)
+  --> No statistically significant QEC advantage detected (all deviations <= 2-sigma).
+
+Backend: IQM (Emerald)
+----------------------------------
+  --> No protocol exceeded baseline (all QEC codes strictly below baseline).
+
+Backend: IonQ (Forte Enterprise 1)
+----------------------------------
+  --> No protocol exceeded baseline (all QEC codes strictly below baseline).
+
+=================================================================================================================
+Conclusion: No QEC advantage detected across any architecture in this sweep.
+=================================================================================================================

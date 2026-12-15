@@ -1,0 +1,49 @@
+=================================================================================================================
+PSEUDO-THRESHOLD / BREAK-EVEN SUMMARY (GHZ, SHOTS_5008\1Q_2Q_RO_THM, MAJORITY)
+=================================================================================================================
+
+Backend: IBM (Boston)
+----------------------------------
+  * Bit-Flip Repetition: Inconclusive fluctuation at 6 point(s) (within finite-sampling error, diff <= 2-sigma):
+      lambda = 0.1     | F_logical = 0.99740 ~ F_baseline = 0.99561 (diff = +0.00180 <= 2*sigma = 0.00236)
+      lambda = 0.2     | F_logical = 0.99321 ~ F_baseline = 0.99201 (diff = +0.00120 <= 2*sigma = 0.00342)
+      lambda = 0.3     | F_logical = 0.99161 ~ F_baseline = 0.98882 (diff = +0.00280 <= 2*sigma = 0.00393)
+      lambda = 0.4     | F_logical = 0.98682 ~ F_baseline = 0.98542 (diff = +0.00140 <= 2*sigma = 0.00468)
+      lambda = 0.5     | F_logical = 0.98343 ~ F_baseline = 0.97943 (diff = +0.00399 <= 2*sigma = 0.00540)
+      lambda = 0.6     | F_logical = 0.98183 ~ F_baseline = 0.97804 (diff = +0.00379 <= 2*sigma = 0.00560)
+  * Phase-Flip Repetition: BREAK-EVEN ACHIEVED at 4 point(s) (gain > 2-sigma):
+      lambda = 0.3     | F_logical = 0.99301 > F_baseline = 0.98882 (diff = +0.00419 > 2*sigma = 0.00379)
+      lambda = 0.5     | F_logical = 0.98562 > F_baseline = 0.97943 (diff = +0.00619 > 2*sigma = 0.00524)
+      lambda = 0.6     | F_logical = 0.98363 > F_baseline = 0.97804 (diff = +0.00559 > 2*sigma = 0.00548)
+      lambda = 1.0     | F_logical = 0.96725 > F_baseline = 0.95767 (diff = +0.00958 > 2*sigma = 0.00759)
+
+Backend: IQM (Emerald)
+----------------------------------
+  --> No protocol exceeded baseline (all QEC codes strictly below baseline).
+
+Backend: IonQ (Forte Enterprise 1)
+----------------------------------
+  * Bit-Flip Repetition: BREAK-EVEN ACHIEVED at 10 point(s) (gain > 2-sigma):
+      lambda = 0.1     | F_logical = 1.00000 > F_baseline = 0.99760 (diff = +0.00240 > 2*sigma = 0.00138)
+      lambda = 0.2     | F_logical = 0.99960 > F_baseline = 0.99621 (diff = +0.00339 > 2*sigma = 0.00183)
+      lambda = 0.3     | F_logical = 0.99800 > F_baseline = 0.99321 (diff = +0.00479 > 2*sigma = 0.00264)
+      lambda = 0.4     | F_logical = 0.99561 > F_baseline = 0.99002 (diff = +0.00559 > 2*sigma = 0.00337)
+      lambda = 0.5     | F_logical = 0.99301 > F_baseline = 0.98802 (diff = +0.00499 > 2*sigma = 0.00387)
+      lambda = 0.6     | F_logical = 0.99301 > F_baseline = 0.98582 (diff = +0.00719 > 2*sigma = 0.00409)
+      lambda = 0.7     | F_logical = 0.99301 > F_baseline = 0.98163 (diff = +0.01138 > 2*sigma = 0.00447)
+      lambda = 0.8     | F_logical = 0.99281 > F_baseline = 0.97883 (diff = +0.01398 > 2*sigma = 0.00472)
+      lambda = 0.9     | F_logical = 0.99181 > F_baseline = 0.97504 (diff = +0.01677 > 2*sigma = 0.00509)
+      lambda = 1.0     | F_logical = 0.99022 > F_baseline = 0.97504 (diff = +0.01518 > 2*sigma = 0.00521)
+  * Phase-Flip Repetition: BREAK-EVEN ACHIEVED at 8 point(s) (gain > 2-sigma):
+      lambda = 0.3     | F_logical = 0.99820 > F_baseline = 0.99321 (diff = +0.00499 > 2*sigma = 0.00261)
+      lambda = 0.4     | F_logical = 0.99661 > F_baseline = 0.99002 (diff = +0.00659 > 2*sigma = 0.00326)
+      lambda = 0.5     | F_logical = 0.99501 > F_baseline = 0.98802 (diff = +0.00699 > 2*sigma = 0.00366)
+      lambda = 0.6     | F_logical = 0.99381 > F_baseline = 0.98582 (diff = +0.00799 > 2*sigma = 0.00401)
+      lambda = 0.7     | F_logical = 0.99042 > F_baseline = 0.98163 (diff = +0.00879 > 2*sigma = 0.00469)
+      lambda = 0.8     | F_logical = 0.99062 > F_baseline = 0.97883 (diff = +0.01178 > 2*sigma = 0.00490)
+      lambda = 0.9     | F_logical = 0.99121 > F_baseline = 0.97504 (diff = +0.01617 > 2*sigma = 0.00514)
+      lambda = 1.0     | F_logical = 0.98722 > F_baseline = 0.97504 (diff = +0.01218 > 2*sigma = 0.00543)
+
+=================================================================================================================
+Conclusion: Logical advantage / pseudo-threshold identified at listed points.
+=================================================================================================================
